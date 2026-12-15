@@ -254,15 +254,15 @@
   justify-content: center;
   gap: clamp(34px, 4.8vh, 54px);
   opacity: 0;
-  transform: scale(0.92) translateY(22px);
+  transform: scale(0.96);
   transition:
-    opacity 1.3s ease 0.55s,
-    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+    opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.9s,
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.9s;
 }
 
 .gunungan-section.is-open .dlhk-stage {
   opacity: 1;
-  transform: scale(1) translateY(0);
+  transform: scale(1);
 }
 
 .dlhk-top-grid {
@@ -589,71 +589,103 @@
 }
 
 /* =========================================================
-   TIRAI 2 GUNUNGAN MIRROR KIRI & KANAN (MEMBUKA PERLAHAN)
+   TIRAI 2 GUNUNGAN  (membuka seperti KIPAS)
+   Gambar gunungan.png: gunungan utuh, TEGAK, tidak dicerminkan.
+   Kedua sayap memakai gambar yang sama.
+   - Tertutup : apeks kedua gunungan bertemu di tengah-atas halaman.
+                Sayap kiri miring searah jarum jam, sayap kanan
+                berlawanan arah jarum jam, sehingga tepi dalamnya tegak
+                dan rapat di garis tengah.
+   - Terbuka  : tiap sayap berputar pada SATU engsel di bawah layar
+                seperti kipas: kiri menyibak ke kiri, kanan ke kanan,
+                lalu turun ke bawah-samping sampai tidak terlihat.
+   Struktur:  .gunungan-wing (engsel kipas, yang berputar saat buka)
+                 └ .gunungan-pose (pose miring awal, tetap, berputar di apeks)
+                      └ img
    ========================================================= */
 .gunungan-curtain-stage {
-  --gunungan-tilt: 30deg;
+  --g-tilt: 27deg;            /* kemiringan awal tiap sayap */
+  --g-h: max(70vw, 104vh);    /* tinggi gambar: kecilkan = lebih zoom-out */
+  --g-apex-x: 0.4989;         /* posisi apeks di gambar (x dari tepi, x lebar gambar) */
+  --g-apex-y: 0.0359;         /* posisi apeks di gambar (y dari atas, x tinggi gambar) */
+  --g-hinge: 1.05;            /* letak engsel kipas di bawah apeks (x tinggi gambar) */
+  --g-fan: 70deg;             /* besar sibakan kipas sampai sayap hilang dari layar */
+  --g-open-duration: 3s;      /* makin besar = makin lambat */
+  --g-open-ease: cubic-bezier(0.45, 0, 0.25, 1);
   position: absolute;
   inset: 0;
   z-index: 15;
   pointer-events: none;
   overflow: hidden;
+  container-type: size;
 }
 
+@supports (width: 1cqw) {
+  .gunungan-curtain-stage {
+    --g-h: max(70cqw, 104cqh);
+  }
+}
+
+/* Engsel kipas: titik nol-ukuran di tengah, di bawah layar */
 .gunungan-wing {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  overflow: visible;
-  will-change: transform, opacity;
-  transition:
-    transform 2.4s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 1.6s ease 0.8s;
+  left: 50%;
+  top: calc(var(--g-h) * (var(--g-hinge) - 0.02));
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transform: rotate(0deg);
+  will-change: transform;
+  transition: transform var(--g-open-duration) var(--g-open-ease);
 }
 
-.wing-left {
-  left: 0;
-  transform-origin: bottom left;
-  transform: translate3d(0, 0, 0) rotate(0deg);
-}
-
-.wing-right {
-  right: 0;
-  transform-origin: bottom right;
-  transform: translate3d(0, 0, 0) rotate(0deg);
-}
-
-.gunungan-img {
+/* Pose miring awal; apeksnya tepat di tengah-atas halaman */
+.gunungan-pose {
   position: absolute;
-  top: -2%;
-  height: 122vh;
+  left: 0;
+  top: calc(var(--g-h) * var(--g-hinge) * -1);
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.wing-left .gunungan-pose {
+  transform: rotate(var(--g-tilt));
+}
+
+.wing-right .gunungan-pose {
+  transform: rotate(calc(var(--g-tilt) * -1));
+}
+
+/* Gambar diposisikan agar apeksnya tepat di titik pose (tanpa cermin) */
+.gunungan-img {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: calc(var(--g-h) * var(--g-apex-y) * -1);
+  height: var(--g-h);
   width: auto;
   max-width: none;
-  object-fit: contain;
-  transform-origin: 50% 0%;
-  filter: drop-shadow(0 18px 34px rgba(18, 10, 2, 0.55));
+  transform: translateX(calc(var(--g-apex-x) * -100%));
+  filter: drop-shadow(0 8px 20px rgba(18, 10, 2, 0.45));
   user-select: none;
 }
 
-.img-left {
-  right: 0;
-  transform: translateX(50%) rotate(var(--gunungan-tilt));
-}
-
-.img-right {
-  left: 0;
-  transform: translateX(-50%) scaleX(-1) rotate(var(--gunungan-tilt));
-}
-
+/* Terbuka: kipas menyibak. Kiri berlawanan arah jarum jam, kanan searah. */
 .gunungan-section.is-open .wing-left {
-  transform: translate3d(-115%, 4%, 0) rotate(-14deg);
-  opacity: 0;
+  transform: rotate(calc(var(--g-fan) * -1));
 }
 
 .gunungan-section.is-open .wing-right {
-  transform: translate3d(115%, 4%, 0) rotate(14deg);
-  opacity: 0;
+  transform: rotate(var(--g-fan));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gunungan-wing,
+  .dlhk-stage {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
 }
 
 @media (max-width: 900px) {
@@ -675,7 +707,7 @@
     margin: 0 auto;
   }
 
-    .dlhk-actions {
+  .dlhk-actions {
     grid-template-columns: 1fr;
     max-width: 340px;
     margin: 0 auto;
@@ -692,5 +724,3 @@
     min-height: 2px;
   }
 }
-
-

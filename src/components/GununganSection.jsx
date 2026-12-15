@@ -51,6 +51,7 @@ const GununganSection = () => {
     const el = sectionRef.current;
     if (!el) return;
 
+    /* Gunungan tertutup sebentar dulu, baru membuka (seperti di video) */
     const triggerOpen = () => {
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => {
@@ -112,8 +113,8 @@ const GununganSection = () => {
     const rect = logoWrapRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * 34; // Miring kiri-kanan hingga ±17deg
-    const rotateX = (0.5 - py) * 34; // Miring atas-bawah hingga ±17deg
+    const rotateY = (px - 0.5) * 34;
+    const rotateX = (0.5 - py) * 34;
 
     logoWrapRef.current.style.setProperty('--logo-rx', `${rotateX.toFixed(2)}deg`);
     logoWrapRef.current.style.setProperty('--logo-ry', `${rotateY.toFixed(2)}deg`);
@@ -210,7 +211,7 @@ const GununganSection = () => {
           </div>
         </div>
 
-                {/* Area 3 Tombol Tab & Panel Konten Model Folder-Tab */}
+        {/* Area 3 Tombol Tab & Panel Konten Model Folder-Tab */}
         <div className={`dlhk-tabs-area ${activeTab ? `has-active tab-${activeTab}` : ''}`}>
           <div className="dlhk-actions">
             <button
@@ -236,7 +237,7 @@ const GununganSection = () => {
             </button>
           </div>
 
-                    {activeTab && (
+          {activeTab && (
             <div className={`dlhk-detail-panel panel-${activeTab}`} role="region" aria-live="polite">
               <button
                 type="button"
@@ -278,16 +279,22 @@ const GununganSection = () => {
               )}
             </div>
           )}
-</div>
+        </div>
       </div>
 
-      {/* TIRAI 2 GUNUNGAN MIRROR KIRI & KANAN */}
+      {/* TIRAI 2 GUNUNGAN: dua salinan gambar yang sama (tegak, tanpa cermin,
+          jadi tulisan DLHK SIDOARJO tidak terbalik).
+          Membuka seperti kipas: berputar pada satu engsel di bawah layar. */}
       <div className="gunungan-curtain-stage" aria-hidden="true">
         <div className="gunungan-wing wing-left">
-          <img src={gununganImg} alt="" className="gunungan-img img-left" />
+          <div className="gunungan-pose">
+            <img src={gununganImg} alt="" className="gunungan-img" />
+          </div>
         </div>
         <div className="gunungan-wing wing-right">
-          <img src={gununganImg} alt="" className="gunungan-img img-right" />
+          <div className="gunungan-pose">
+            <img src={gununganImg} alt="" className="gunungan-img" />
+          </div>
         </div>
       </div>
     </section>
@@ -295,5 +302,3 @@ const GununganSection = () => {
 };
 
 export default GununganSection;
-
-

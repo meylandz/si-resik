@@ -93,10 +93,11 @@ const HeroSection = () => {
 
   // 'closed' = gapura tampil di depan | 'entering' = animasi maju menembus gapura | 'entered' = sudah masuk web
   const [gateState, setGateState] = useState('closed');
-  const [isLeftHovered, setIsLeftHovered] = useState(false);
-  const [isRightHovered, setIsRightHovered] = useState(false);
+  const [activeWayang, setActiveWayang] = useState(null);
 
-  const hasWayangFocus = gateState === 'entered' && (isLeftHovered || isRightHovered);
+  const isLeftHovered = activeWayang === 'left';
+  const isRightHovered = activeWayang === 'right';
+  const hasWayangFocus = gateState === 'entered' && activeWayang !== null;
 
   useEffect(() => {
     return () => {
@@ -109,13 +110,14 @@ const HeroSection = () => {
     setGateState('entering');
     gateTimerRef.current = setTimeout(() => {
       setGateState('entered');
-    }, 1350);
+    }, 1250);
   };
 
   const handleScrollSelengkapnya = (e) => {
     e.preventDefault();
     window.dispatchEvent(new Event('open-gunungan-section'));
   };
+
   const handleMouseMove = (e) => {
     if (!heroRef.current) return;
     const rect = heroRef.current.getBoundingClientRect();
@@ -129,8 +131,12 @@ const HeroSection = () => {
     if (!heroRef.current) return;
     heroRef.current.style.setProperty('--mouse-x', '0');
     heroRef.current.style.setProperty('--mouse-y', '0');
-    setIsLeftHovered(false);
-    setIsRightHovered(false);
+    setActiveWayang(null);
+  };
+
+  const toggleWayangTouch = (side) => {
+    if (gateState !== 'entered') return;
+    setActiveWayang((prev) => (prev === side ? null : side));
   };
 
   return (
@@ -138,8 +144,6 @@ const HeroSection = () => {
       id="beranda"
       ref={heroRef}
       className={`hero-container gate-${gateState} ${hasWayangFocus ? 'has-wayang-focus' : ''}`}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
     >
       {/* Vignette Bingkai Dalam */}
       <div className="hero-diorama-vignette" aria-hidden="true" />
@@ -180,10 +184,14 @@ const HeroSection = () => {
         {/* DEPTH Z-5 (+42px): Wayang Kiri + Text Box Ukiran Jawa */}
         <div
           className={`character-stage stage-left ${isLeftHovered ? 'is-hovered' : ''} ${isRightHovered ? 'is-dimmed' : ''}`}
-          onMouseEnter={() => gateState === 'entered' && setIsLeftHovered(true)}
-          onMouseLeave={() => setIsLeftHovered(false)}
+          onMouseEnter={() => gateState === 'entered' && setActiveWayang('left')}
+          onMouseLeave={() => setActiveWayang(null)}
+          onClick={() => toggleWayangTouch('left')}
         >
-          <span className="wayang-ground-shadow" aria-hidden="true" />
+          <span className="wayang-hint-badge hint-left" aria-hidden="true">
+            <span className="hint-pulse-dot" />
+            Tentang SI-RESIK
+          </span>
           <div className="character-sway sway-left">
             <div className={`character character-left wayang-animated-box ${isLeftHovered ? 'is-hovered' : ''}`}>
               <img src={wayangKiri} alt="Petugas Kebersihan Wayang Kiri" className="wayang-pose wayang-pose-idle" />
@@ -211,10 +219,14 @@ const HeroSection = () => {
         {/* DEPTH Z-5 (+42px): Wayang Kanan + Text Box Ukiran Jawa */}
         <div
           className={`character-stage stage-right ${isRightHovered ? 'is-hovered' : ''} ${isLeftHovered ? 'is-dimmed' : ''}`}
-          onMouseEnter={() => gateState === 'entered' && setIsRightHovered(true)}
-          onMouseLeave={() => setIsRightHovered(false)}
+          onMouseEnter={() => gateState === 'entered' && setActiveWayang('right')}
+          onMouseLeave={() => setActiveWayang(null)}
+          onClick={() => toggleWayangTouch('right')}
         >
-          <span className="wayang-ground-shadow" aria-hidden="true" />
+          <span className="wayang-hint-badge hint-right" aria-hidden="true">
+            <span className="hint-pulse-dot" />
+            Tentang EPR-Lens
+          </span>
           <div className="character-sway sway-right">
             <div className={`character character-right wayang-animated-box ${isRightHovered ? 'is-hovered' : ''}`}>
               <img src={wayangKanan} alt="Petugas Kebersihan Wayang Kanan" className="wayang-pose wayang-pose-idle" />
@@ -282,13 +294,13 @@ const HeroSection = () => {
       <header className="hero-navbar">
         <nav className="nav-menu" aria-label="Navigasi Utama">
           <a href="#beranda" className="nav-link">Beranda</a>
-          <a href="#tentang" className="nav-link">Tentang</a>
+          <a href="#selengkapnya" className="nav-link" onClick={handleScrollSelengkapnya}>Tentang</a>
           <a href="#fitur" className="nav-link">Fitur</a>
           <a href="#deteksi" className="nav-btn-pill">Mulai Deteksi</a>
         </nav>
       </header>
 
-      {/* LAYER INTRO: GAPURA DEPAN (Tampil saat Refresh, Maju & Masuk saat Disentuh Kursor) */}
+      {/* LAYER INTRO: GAPURA DEPAN */}
       {gateState !== 'entered' && (
         <div
           className={`gapura-intro-overlay is-${gateState}`}
@@ -301,6 +313,13 @@ const HeroSection = () => {
             onMouseEnter={handleEnterGate}
             onClick={handleEnterGate}
           />
+          <button
+            type="button"
+            className="gapura-enter-hint"
+            onClick={handleEnterGate}
+          >
+            Sentuh atau Klik Gapura untuk Masuk
+          </button>
         </div>
       )}
     </section>
@@ -308,4 +327,3 @@ const HeroSection = () => {
 };
 
 export default HeroSection;
-
