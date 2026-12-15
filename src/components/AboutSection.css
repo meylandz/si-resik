@@ -1,0 +1,135 @@
+.about-section {
+  width: 100%;
+  background-color: #f4eedc;
+  background-image: radial-gradient(#dcd3b8 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: 96px 64px;
+  font-family: 'Lora', serif;
+  color: #3b1e08;
+  border-top: 6px solid #6b3e19;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 56px auto;
+}
+
+.about-badge {
+  display: inline-block;
+  background-color: #dce4c9;
+  color: #3a4f24;
+  border: 1px solid #8fa372;
+  padding: 6px 20px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.about-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  color: #3b1e08;
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+
+.about-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #57381e;
+}
+
+/* 3 Kolom Rapi di Desktop */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 56px;
+}
+
+.feature-card {
+  background-color: #fbf7ec;
+  border: 2px solid #c59b63;
+  border-radius: 18px;
+  padding: 36px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(59, 30, 8, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(59, 30, 8, 0.14);
+}
+
+.feature-icon {
+  font-size: 2.3rem;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 20px;
+  background-color: #e6ecd8;
+  border: 2px solid #8fa372;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #3b1e08;
+  margin-bottom: 12px;
+}
+
+.feature-desc {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #5c3d22;
+}
+
+.about-cta {
+  text-align: center;
+}
+
+.btn-mulai-deteksi {
+  display: inline-block;
+  background-color: #4a230a;
+  color: #f5e6c8;
+  border: 2px solid #c9975b;
+  padding: 14px 44px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-mulai-deteksi:hover {
+  background-color: #633010;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .about-section {
+    padding: 72px 24px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto 48px auto;
+  }
+}
