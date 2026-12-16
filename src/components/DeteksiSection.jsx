@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './DeteksiSection.css';
-import { YOLO_MODELS, simulateSachetDetection } from '../services/mockDetection';
+import { YOLO_MODELS } from '../services/mockDetection';
+import UploadModePanel from './UploadModePanel';
+import BrowserCameraPanel from './BrowserCameraPanel';
 
 import bgDeteksi from '../assets/bg-deteksi.png';
-import bgUpload from '../assets/bg-upload.png';
 import sidebarDeteksi from '../assets/sidebar-deteksi.png';
 import kapalApiImg from '../assets/kapal-api.png';
 import goodDayImg from '../assets/good-day.png';
@@ -21,8 +22,6 @@ const RECOGNIZED_CLASSES = [
 ];
 
 const DeteksiSection = () => {
-  const fileInputRef = useRef(null);
-
   const [inputMethod, setInputMethod] = useState('upload');
   const [selectedModel, setSelectedModel] = useState('');
   const [isModelDropdownOpen, setIsModelDropdownOpen] = useState(false);
@@ -34,98 +33,29 @@ const DeteksiSection = () => {
   const [oodThreshold, setOodThreshold] = useState(0.5);
   const [countingLinePos, setCountingLinePos] = useState(0.5);
 
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [previewUrl, setPreviewUrl] = useState('');
-  const [isDragging, setIsDragging] = useState(false);
-
-  const [isProcessing, setIsProcessing] = useState(false);
   const [result, setResult] = useState(null);
   const [history, setHistory] = useState([]);
   const [showHistory, setShowHistory] = useState(false);
-  const [statusMessage, setStatusMessage] = useState('');
 
   useEffect(() => {
-    return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-    };
-  }, [previewUrl]);
-
-  const handleFileChange = (file) => {
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setStatusMessage('Harap pilih file gambar (JPG, PNG, WEBP).');
-      return;
-    }
-
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    const nextUrl = URL.createObjectURL(file);
-
-    setSelectedFile(file);
-    setPreviewUrl(nextUrl);
     setResult(null);
-    setStatusMessage(`File terpilih: ${file.name}`);
-  };
-
-  const onInputFileSelect = (e) => {
-    const file = e.target.files?.[0];
-    handleFileChange(file);
-    e.target.value = '';
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    setIsDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    handleFileChange(file);
-  };
+  }, [inputMethod]);
 
   const handleAdjustMinArea = (delta) => {
     setMinBboxArea((prev) => Math.max(0, Number(prev || 0) + delta));
   };
 
-  const handleProcessDetection = () => {
-    if (!selectedFile) {
-      setStatusMessage('Silakan unggah atau pilih gambar terlebih dahulu.');
-      return;
-    }
-
-    const activeModel = selectedModel || YOLO_MODELS[0].id;
-    setIsProcessing(true);
-    setStatusMessage('Memproses deteksi (simulasi frontend)...');
-
-    setTimeout(() => {
-      const mockResult = simulateSachetDetection({
-        fileName: selectedFile.name,
-        modelId: activeModel,
-        confidence
-      });
-
-      setResult(mockResult);
-      setIsProcessing(false);
-      setStatusMessage(
-        `${mockResult.totalDetected} bungkus sachet terdeteksi (${mockResult.inferenceMs} ms · min area ${minBboxArea}px).`
-      );
+  const handleDetectionComplete = (detResult, historyEntry) => {
+    setResult(detResult);
+    if (historyEntry) {
       setHistory((prev) => [
-        {
-          id: Date.now(),
-          fileName: selectedFile.name,
-          count: mockResult.totalDetected,
-          confidence,
-          modelId: activeModel
-        },
+        { id: Date.now(), ...historyEntry },
         ...prev.slice(0, 7)
       ]);
-    }, 450);
+    }
   };
 
-  const handleClearResult = () => {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setSelectedFile(null);
-    setPreviewUrl('');
-    setResult(null);
-    setStatusMessage('');
-  };
-
+  const activeModelId = selectedModel || YOLO_MODELS[0].id;
   const activeModelLabel =
     YOLO_MODELS.find((m) => m.id === selectedModel)?.label || 'Pilih Path Model YOLO';
 
@@ -177,9 +107,8 @@ const DeteksiSection = () => {
             <button
               type="button"
               aria-pressed={inputMethod === 'browser-cam'}
-              className={`deteksi-method-btn is-disabled ${inputMethod === 'browser-cam' ? 'is-active' : ''}`}
-              disabled
-              title="Akan dihubungkan dengan stream kamera / Python"
+              className={`deteksi-method-btn ${inputMethod === 'browser-cam' ? 'is-active' : ''}`}
+              onClick={() => setInputMethod('browser-cam')}
             >
               <svg className="deteksi-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
                 <circle cx="12" cy="10" r="6" />
@@ -344,7 +273,6 @@ const DeteksiSection = () => {
 
       {/* Area Konten Utama */}
       <div className="deteksi-main">
-        {/* Header Judul Mepet Kiri & Rak 3 Sachet Kopi Kanan */}
         <header className="deteksi-topbar">
           <div className="deteksi-heading-group">
             <h1 className="deteksi-main-title">
@@ -352,10 +280,18 @@ const DeteksiSection = () => {
               <br />
               Bungkus Produk Minuman Kemasan Sachet
             </h1>
-            <p className="deteksi-main-desc">
-              Unggah gambar berisi bungkus produk minuman, pilih file atau drag &amp; drop,
-              lalu biarkan sistem mendeteksi dan menghitung jumlahnya secara otomatis
-            </p>
+            {inputMethod === 'browser-cam' ? (
+              <p className="deteksi-main-desc">
+                Kamera dibuka dari browser pengguna (WebRTC). Jika Video tidak muncul di
+                Streamlit Cloud, tambahkan TURN server di secrets (<code>ice_servers</code>) atau
+                gunakan mode Upload gambar
+              </p>
+            ) : (
+              <p className="deteksi-main-desc">
+                Unggah gambar berisi bungkus produk minuman, pilih file atau drag &amp; drop,
+                lalu biarkan sistem mendeteksi dan menghitung jumlahnya secara otomatis
+              </p>
+            )}
           </div>
 
           <div className="deteksi-right-controls">
@@ -382,153 +318,26 @@ const DeteksiSection = () => {
           </div>
         </header>
 
-        {/* Grid 2 Kolom Besar: Kiri = Upload Gambar + Tombol | Kanan = Path Model & Dropdown Keterangan Kelas */}
         <div className="deteksi-workspace-grid">
-          {/* Kolom Kiri */}
           <div className="deteksi-left-col">
-            <div className="deteksi-dropzone-outer">
-              <span className="deteksi-badge-top">
-                <svg className="deteksi-badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z" />
-                </svg>
-                <span>Upload Gambar</span>
-              </span>
-
-              <div
-                className={`deteksi-dropzone ${isDragging ? 'is-dragging' : ''} ${previewUrl ? 'has-preview' : ''}`}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setIsDragging(true);
-                }}
-                onDragLeave={() => setIsDragging(false)}
-                onDrop={handleDrop}
-              >
-                <img
-                  src={bgUpload}
-                  alt=""
-                  className="deteksi-dropzone-bg-img"
-                  aria-hidden="true"
-                />
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={onInputFileSelect}
-                  className="deteksi-file-input"
-                />
-
-                <div className="deteksi-dropzone-inner">
-                  {!previewUrl ? (
-                    <div className="deteksi-empty-state">
-                      <svg
-                        className="deteksi-upload-svg"
-                        viewBox="0 0 64 64"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3.2"
-                        aria-hidden="true"
-                      >
-                        <path d="M44 48H12V16h36v26" strokeLinecap="square" />
-                        <circle cx="23" cy="26" r="3.5" fill="currentColor" stroke="none" />
-                        <path d="M12 42l12-12 9 9 6-6 9 9" strokeLinejoin="round" />
-                        <path d="M51 42v14M44 49h14" strokeWidth="3.6" strokeLinecap="square" />
-                      </svg>
-
-                      <p className="deteksi-drop-text">
-                        Seret dan lepas gambar di sini
-                        <br />
-                        <span>atau pilih file dari perangkat anda</span>
-                      </p>
-
-                      <button
-                        type="button"
-                        className="deteksi-choose-btn"
-                        onClick={() => fileInputRef.current?.click()}
-                      >
-                        <svg className="deteksi-btn-folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
-                          <path d="M7 12h12l-1.5 6H5.5L7 12z" />
-                        </svg>
-                        <span>Pilih File</span>
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="deteksi-preview-stage">
-                      <div className="deteksi-image-frame">
-                        <img src={previewUrl} alt="Pratinjau unggahan sachet" />
-                        {result?.items?.map((det) => (
-                          <div
-                            key={det.id}
-                            className="deteksi-bbox"
-                            style={{
-                              left: det.bbox.left,
-                              top: det.bbox.top,
-                              width: det.bbox.width,
-                              height: det.bbox.height
-                            }}
-                          >
-                            <span className="deteksi-bbox-label">
-                              {det.label} ({(det.confidence * 100).toFixed(0)}%)
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="deteksi-preview-meta">
-                        <p className="deteksi-filename">{selectedFile?.name}</p>
-                        <button
-                          type="button"
-                          className="deteksi-reselect-btn"
-                          onClick={() => fileInputRef.current?.click()}
-                        >
-                          Ganti Gambar
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {statusMessage && (
-                <p className="deteksi-status-text" role="status" aria-live="polite">
-                  {statusMessage}
-                </p>
-              )}
-
-              <div className="deteksi-actions-row">
-                <button
-                  type="button"
-                  className="deteksi-action-btn deteksi-btn-process"
-                  onClick={handleProcessDetection}
-                  disabled={isProcessing}
-                >
-                  <svg className="deteksi-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M16.5 16.5L21 21" strokeLinecap="round" />
-                    <circle cx="11" cy="11" r="2.5" />
-                  </svg>
-                  <span>{isProcessing ? 'Memproses...' : 'Proses Deteksi'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  className="deteksi-action-btn deteksi-btn-clear"
-                  onClick={handleClearResult}
-                >
-                  <svg className="deteksi-action-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M9 3h6l1 2h4v2H4V5h4l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM6 9h2v9H6V9z" />
-                    <path d="M6 7h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7z" opacity="0.85" />
-                  </svg>
-                  <span>Hapus Hasil</span>
-                </button>
-              </div>
-            </div>
+            {inputMethod === 'browser-cam' ? (
+              <BrowserCameraPanel
+                selectedModel={activeModelId}
+                confidence={confidence}
+                countingLinePos={countingLinePos}
+                onDetectionComplete={handleDetectionComplete}
+              />
+            ) : (
+              <UploadModePanel
+                selectedModel={activeModelId}
+                confidence={confidence}
+                minBboxArea={minBboxArea}
+                onDetectionComplete={handleDetectionComplete}
+              />
+            )}
           </div>
 
-          {/* Kolom Kanan: Susunan Kebawah */}
           <aside className="deteksi-right-col" aria-label="Konfigurasi Model dan Keterangan Kelas">
-            {/* Frame Putih 1: Dropdown Path Model YOLO */}
             <div className="deteksi-side-panel">
               <span className="deteksi-panel-label">Path Model YOLO</span>
 
@@ -573,7 +382,6 @@ const DeteksiSection = () => {
               )}
             </div>
 
-            {/* Frame Putih 2: Dropdown yang Turun Berupa Keterangan Produk Dikenali */}
             <div className="deteksi-side-panel">
               <span className="deteksi-panel-label">Kelas yang dikenali Model</span>
 
