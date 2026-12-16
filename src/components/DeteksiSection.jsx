@@ -3,6 +3,7 @@ import './DeteksiSection.css';
 import { YOLO_MODELS } from '../services/mockDetection';
 import UploadModePanel from './UploadModePanel';
 import BrowserCameraPanel from './BrowserCameraPanel';
+import OpenCvCameraPanel from './OpenCvCameraPanel';
 
 import bgDeteksi from '../assets/bg-deteksi.png';
 import sidebarDeteksi from '../assets/sidebar-deteksi.png';
@@ -53,6 +54,68 @@ const DeteksiSection = () => {
         ...prev.slice(0, 7)
       ]);
     }
+  };
+
+  const renderDescription = () => {
+    if (inputMethod === 'browser-cam') {
+      return (
+        <p className="deteksi-main-desc">
+          Kamera dibuka dari browser pengguna (WebRTC). Jika Video tidak muncul di
+          Streamlit Cloud, tambahkan TURN server di secrets (<code>ice_servers</code>) atau
+          gunakan mode Upload gambar
+        </p>
+      );
+    }
+
+    if (inputMethod === 'opencv-cam') {
+      return (
+        <p className="deteksi-main-desc">
+          Klik Start Kamera untuk memulai deteksi real-time (hanya - untuk menjalankan di
+          komputer lokal )
+        </p>
+      );
+    }
+
+    return (
+      <p className="deteksi-main-desc">
+        Unggah gambar berisi bungkus produk minuman, pilih file atau drag &amp; drop,
+        lalu biarkan sistem mendeteksi dan menghitung jumlahnya secara otomatis
+      </p>
+    );
+  };
+
+  const renderLeftPanel = () => {
+    if (inputMethod === 'browser-cam') {
+      return (
+        <BrowserCameraPanel
+          selectedModel={activeModelId}
+          confidence={confidence}
+          countingLinePos={countingLinePos}
+          onDetectionComplete={handleDetectionComplete}
+        />
+      );
+    }
+
+    if (inputMethod === 'opencv-cam') {
+      return (
+        <OpenCvCameraPanel
+          selectedModel={activeModelId}
+          confidence={confidence}
+          minBboxArea={minBboxArea}
+          countingLinePos={countingLinePos}
+          onDetectionComplete={handleDetectionComplete}
+        />
+      );
+    }
+
+    return (
+      <UploadModePanel
+        selectedModel={activeModelId}
+        confidence={confidence}
+        minBboxArea={minBboxArea}
+        onDetectionComplete={handleDetectionComplete}
+      />
+    );
   };
 
   const activeModelId = selectedModel || YOLO_MODELS[0].id;
@@ -121,9 +184,8 @@ const DeteksiSection = () => {
             <button
               type="button"
               aria-pressed={inputMethod === 'opencv-cam'}
-              className={`deteksi-method-btn is-disabled ${inputMethod === 'opencv-cam' ? 'is-active' : ''}`}
-              disabled
-              title="Akan dihubungkan dengan OpenCV lokal / Python"
+              className={`deteksi-method-btn ${inputMethod === 'opencv-cam' ? 'is-active' : ''}`}
+              onClick={() => setInputMethod('opencv-cam')}
             >
               <svg className="deteksi-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
                 <rect x="3" y="6" width="13" height="12" rx="2" />
@@ -280,18 +342,7 @@ const DeteksiSection = () => {
               <br />
               Bungkus Produk Minuman Kemasan Sachet
             </h1>
-            {inputMethod === 'browser-cam' ? (
-              <p className="deteksi-main-desc">
-                Kamera dibuka dari browser pengguna (WebRTC). Jika Video tidak muncul di
-                Streamlit Cloud, tambahkan TURN server di secrets (<code>ice_servers</code>) atau
-                gunakan mode Upload gambar
-              </p>
-            ) : (
-              <p className="deteksi-main-desc">
-                Unggah gambar berisi bungkus produk minuman, pilih file atau drag &amp; drop,
-                lalu biarkan sistem mendeteksi dan menghitung jumlahnya secara otomatis
-              </p>
-            )}
+            {renderDescription()}
           </div>
 
           <div className="deteksi-right-controls">
@@ -319,23 +370,7 @@ const DeteksiSection = () => {
         </header>
 
         <div className="deteksi-workspace-grid">
-          <div className="deteksi-left-col">
-            {inputMethod === 'browser-cam' ? (
-              <BrowserCameraPanel
-                selectedModel={activeModelId}
-                confidence={confidence}
-                countingLinePos={countingLinePos}
-                onDetectionComplete={handleDetectionComplete}
-              />
-            ) : (
-              <UploadModePanel
-                selectedModel={activeModelId}
-                confidence={confidence}
-                minBboxArea={minBboxArea}
-                onDetectionComplete={handleDetectionComplete}
-              />
-            )}
-          </div>
+          <div className="deteksi-left-col">{renderLeftPanel()}</div>
 
           <aside className="deteksi-right-col" aria-label="Konfigurasi Model dan Keterangan Kelas">
             <div className="deteksi-side-panel">
