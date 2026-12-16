@@ -259,11 +259,13 @@
   font-weight: 600;
   outline: none;
   -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .deteksi-stepper-input::-webkit-outer-spin-button,
 .deteksi-stepper-input::-webkit-inner-spin-button {
   -webkit-appearance: none;
+  appearance: none;
   margin: 0;
 }
 
@@ -410,7 +412,6 @@
   margin: 0;
 }
 
-/* Mepet ke kiri */
 .deteksi-heading-group {
   border-left: 5px solid #6b7d36;
   padding: 4px 0 4px 16px;
@@ -499,7 +500,7 @@
 }
 
 /* =========================================================
-   GRID 2 KOLOM BESAR
+   GRID 2 KOLOM BESAR: KIRI UPLOAD + TOMBOL | KANAN MODEL & KELAS
    ========================================================= */
 .deteksi-workspace-grid {
   width: 100%;
@@ -895,7 +896,8 @@
 
 .deteksi-result-card {
   width: 100%;
-  margin: 0;
+  max-width: 1360px;
+  margin: 0 auto;
   padding: 14px 18px;
   border-radius: 12px;
   background: rgba(255, 252, 240, 0.92);
