@@ -9,6 +9,25 @@ const FooterSection = ({ onOpenDetail }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const goToHome = (e) => {
+    e.preventDefault();
+    const scrollTop = () => {
+      const hero = document.getElementById('beranda');
+      if (hero) {
+        hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(scrollTop, 140);
+    } else {
+      scrollTop();
+    }
+  };
+
   const goToExplore = (e) => {
     e.preventDefault();
     const scrollTarget = () => {
@@ -24,6 +43,10 @@ const FooterSection = ({ onOpenDetail }) => {
 
   const handleOpenInfo = (e, id) => {
     e.preventDefault();
+    if (id === 'dlhk' || id === 'motto' || id === 'tpa') {
+      onOpenDetail && onOpenDetail(id);
+      return;
+    }
     if (location.pathname !== '/') {
       navigate('/');
       setTimeout(() => onOpenDetail && onOpenDetail(id), 140);
@@ -65,13 +88,14 @@ const FooterSection = ({ onOpenDetail }) => {
         <div className="sr-footer-grid">
           {/* Kolom 1: Brand */}
           <div className="sr-footer-col sr-footer-brand-col">
-            <Link to="/" className="sr-footer-brand">
+            <a href="#beranda" onClick={goToHome} className="sr-footer-brand">
               <img src={gununganIcon} alt="Logo SI-RESIK" />
               <span>SI-RESIK</span>
-            </Link>
+            </a>
             <p className="sr-footer-desc">
-              Sistem Ketertelusuran Residu Kemasan Minuman Kabupaten Sidoarjo
-              berbasis Computer Vision &amp; AI untuk kelestarian lingkungan.
+              Sistem audit merek dan pelaporan EPR-ESG berbasis Computer Vision &amp; XAI
+              (EPR-Lens) untuk penelusuran residu sachet multilayer di TPS3R Kabupaten
+              Sidoarjo.
             </p>
           </div>
 
@@ -79,21 +103,32 @@ const FooterSection = ({ onOpenDetail }) => {
           <div className="sr-footer-col">
             <h3>EKOSISTEM</h3>
             <ul>
-              <li><Link to="/">Beranda</Link></li>
+              <li><a href="#beranda" onClick={goToHome}>Beranda</a></li>
               <li><a href="#eksplorasi" onClick={goToExplore}>Eksplorasi</a></li>
               <li><Link to="/deteksi">EPR-Lens AI</Link></li>
               <li><Link to="/profil">Profil</Link></li>
             </ul>
           </div>
 
-          {/* Kolom 3: Instansi */}
+          {/* Kolom 3: Informasi */}
           <div className="sr-footer-col">
-            <h3>INSTANSI</h3>
+            <h3>INFORMASI</h3>
             <ul>
-              <li><a href="#dlhk" onClick={(e) => handleOpenInfo(e, 'dlhk')}>DLHK Sidoarjo</a></li>
-              <li><a href="#visi-misi" onClick={(e) => handleOpenInfo(e, 'dlhk')}>Visi &amp; Misi</a></li>
-              <li><a href="#motto" onClick={(e) => handleOpenInfo(e, 'motto')}>Motto &amp; Sasaran</a></li>
-              <li><a href="#tpa" onClick={(e) => handleOpenInfo(e, 'tpa')}>TPA Griyo Mulyo</a></li>
+              <li>
+                <a href="#si-resik" onClick={(e) => handleOpenInfo(e, 'tentang')}>
+                  SI-RESIK
+                </a>
+              </li>
+              <li>
+                <Link to="/profil-dlhk">
+                  DLHK Sidoarjo
+                </Link>
+              </li>
+              <li>
+                <Link to="/profil-tpa">
+                  TPA Griyo Mulyo
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -112,10 +147,7 @@ const FooterSection = ({ onOpenDetail }) => {
 
         {/* Bottom Bar */}
         <div className="sr-footer-bottom">
-          <span>&copy; 2026 SI-RESIK &bull; Ekosistem Audit Residu Sidoarjo</span>
-          <Link to="/deteksi" className="sr-footer-mini-btn">
-            Mulai Deteksi
-          </Link>
+          <span>&copy; 2026 SI-RESIK &bull; EPR-Lens Audit Residu Sidoarjo</span>
         </div>
       </div>
     </footer>

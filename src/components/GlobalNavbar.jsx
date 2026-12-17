@@ -1,4 +1,4 @@
-﻿import React from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import './GlobalNavbar.css';
 import gununganIcon from '../assets/gunungan.png';
@@ -7,66 +7,117 @@ const GlobalNavbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === '/';
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isExploreActive, setIsExploreActive] = useState(false);
 
-  const handleExploreClick = (e) => {
-    e.preventDefault();
-    const scrollTarget = () => {
-      const target =
+  useEffect(() => {
+    const updateActiveState = () => {
+      setIsScrolled(window.scrollY > 24);
+
+      if (!isHome) {
+        setIsExploreActive(false);
+        return;
+      }
+
+      const exploreEl =
         document.getElementById('eksplorasi') ||
         document.getElementById('tentang-siresik') ||
         document.getElementById('selengkapnya');
-      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      if (location.hash === '#eksplorasi') {
+        setIsExploreActive(true);
+        return;
+      }
+
+      if (exploreEl) {
+        const rect = exploreEl.getBoundingClientRect();
+        // Aktif jika bagian atas seksi eksplorasi sudah mendekati atau melewati bagian atas layar
+        setIsExploreActive(rect.top <= 160 && rect.bottom > 140);
+      } else {
+        setIsExploreActive(false);
+      }
     };
 
+    updateActiveState();
+    window.addEventListener('scroll', updateActiveState, { passive: true });
+    window.addEventListener('resize', updateActiveState);
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveState);
+      window.removeEventListener('resize', updateActiveState);
+    };
+  }, [isHome, location.hash, location.pathname]);
+
+  const scrollToExplore = () => {
+    const target =
+      document.getElementById('eksplorasi') ||
+      document.getElementById('tentang-siresik') ||
+      document.getElementById('selengkapnya');
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleHomeClick = (e) => {
+    setIsExploreActive(false);
+    if (isHome && location.hash === '#eksplorasi') {
+      e.preventDefault();
+      navigate('/', { replace: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleExploreClick = (e) => {
+    e.preventDefault();
+    setIsExploreActive(true);
+
     if (!isHome) {
-      navigate('/');
-      setTimeout(scrollTarget, 140);
+      navigate('/#eksplorasi');
+      setTimeout(scrollToExplore, 160);
     } else {
-      scrollTarget();
+      navigate('/#eksplorasi', { replace: false });
+      scrollToExplore();
     }
   };
 
   return (
-    <header className={`sr-glass-navbar ${isHome ? 'is-overlay' : 'is-solid'}`}>
+    <header
+      className={`sr-glass-navbar ${isHome ? 'is-overlay' : 'is-solid'} ${
+        isScrolled ? 'is-scrolled' : ''
+      }`}
+    >
       <div className="sr-glass-navbar-inner">
         {/* Kiri: Logo Gunungan + SI-RESIK */}
-        <NavLink to="/" className="sr-glass-brand">
+        <NavLink to="/" className="sr-glass-brand" onClick={() => setIsExploreActive(false)}>
           <img src={gununganIcon} alt="Logo SI-RESIK" className="sr-glass-brand-icon" />
           <span className="sr-glass-brand-name">SI-RESIK</span>
         </NavLink>
 
-        {/* Tengah: Pill Navbar Kaca Buram */}
+        {/* Tengah: Pill Navbar */}
         <nav className="sr-glass-pill-nav" aria-label="Navigasi Utama">
           <NavLink
             to="/"
             end
-            className={({ isActive }) => `sr-pill-link ${isActive ? 'is-active' : ''}`}
+            onClick={handleHomeClick}
+            className={({ isActive }) =>
+              `sr-pill-link ${isActive && !isExploreActive ? 'is-active' : ''}`
+            }
           >
             Beranda
           </NavLink>
           <a
-            href="#eksplorasi"
+            href="/#eksplorasi"
             onClick={handleExploreClick}
-            className="sr-pill-link"
+            className={`sr-pill-link ${isExploreActive ? 'is-active' : ''}`}
           >
             Eksplorasi
           </a>
-          <NavLink
-            to="/deteksi"
-            className={({ isActive }) => `sr-pill-link ${isActive ? 'is-active' : ''}`}
-          >
-            Deteksi
-          </NavLink>
-          <NavLink
-            to="/profil"
-            className={({ isActive }) => `sr-pill-link ${isActive ? 'is-active' : ''}`}
-          >
-            Profil
-          </NavLink>
         </nav>
 
         {/* Kanan: Tombol CTA Hijau Tua */}
-        <NavLink to="/deteksi" className="sr-glass-cta">
+        <NavLink
+          to="/deteksi"
+          onClick={() => setIsExploreActive(false)}
+          className="sr-glass-cta"
+        >
           <span>Mulai Deteksi</span>
           <span aria-hidden="true">→</span>
         </NavLink>
