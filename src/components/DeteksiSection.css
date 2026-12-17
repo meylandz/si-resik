@@ -1,4 +1,4 @@
-.deteksi-section {
+﻿.deteksi-section {
   position: relative;
   width: 100%;
   min-height: 100vh;
@@ -135,10 +135,18 @@
   color: #2b3512;
 }
 
-.deteksi-method-btn:hover:not(:disabled):not(.is-active) {
+.deteksi-method-btn:hover:not(:disabled):not(.is-active),
+.deteksi-method-btn:focus-visible:not(:disabled):not(.is-active) {
   transform: translateY(-1px);
-  background: rgba(245, 245, 226, 0.42);
-  border-color: #fffef4;
+  background: linear-gradient(180deg, #5a6b26 0%, #3f4d17 100%);
+  color: #fffdf5;
+  border-color: #f0dc9a;
+  box-shadow: 0 4px 10px rgba(22, 28, 7, 0.35);
+}
+
+.deteksi-method-btn:hover:not(:disabled):not(.is-active) .deteksi-svg-icon,
+.deteksi-method-btn:focus-visible:not(:disabled):not(.is-active) .deteksi-svg-icon {
+  color: #fffdf5;
 }
 
 .deteksi-method-btn.is-disabled,
@@ -717,4 +725,14 @@
   .deteksi-right-controls {
     align-items: flex-start;
   }
+}
+
+/* === SINKRONISASI TEMA TERANG SI-RESIK (TAHAP 5) === */
+.deteksi-section,
+.deteksi-wrapper {
+  background: var(--sr-surface, #FAF7F0) !important;
+  padding-top: 36px !important;
+  padding-bottom: 48px !important;
+  font-family: 'Inter', sans-serif;
+  color: var(--sr-ink, #2C1A0E);
 }

@@ -1,135 +1,229 @@
-.about-section {
+﻿.sr-about {
+  position: relative;
   width: 100%;
-  background-color: #f4eedc;
-  background-image: radial-gradient(#dcd3b8 1px, transparent 1px);
-  background-size: 24px 24px;
-  padding: 96px 64px;
-  font-family: 'Lora', serif;
-  color: #3b1e08;
-  border-top: 6px solid #6b3e19;
+  padding: clamp(48px, 6vw, 76px) clamp(24px, 4vw, 52px);
+  background-color: var(--sr-surface, #FAF7F0);
+  overflow: hidden;
 }
 
-.about-container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.about-header {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto 56px auto;
-}
-
-.about-badge {
-  display: inline-block;
-  background-color: #dce4c9;
-  color: #3a4f24;
-  border: 1px solid #8fa372;
-  padding: 6px 20px;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.about-title {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
-  color: #3b1e08;
-  line-height: 1.35;
-  margin-bottom: 18px;
-}
-
-.about-subtitle {
-  font-size: 1.05rem;
-  line-height: 1.75;
-  color: #57381e;
-}
-
-/* 3 Kolom Rapi di Desktop */
-.features-grid {
+.sr-about-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-bottom: 56px;
-}
-
-.feature-card {
-  background-color: #fbf7ec;
-  border: 2px solid #c59b63;
-  border-radius: 18px;
-  padding: 36px 28px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: minmax(300px, 1.05fr) 1px minmax(280px, 0.95fr);
   align-items: center;
-  box-shadow: 0 8px 20px rgba(59, 30, 8, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  gap: clamp(24px, 4vw, 48px);
 }
 
-.feature-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 26px rgba(59, 30, 8, 0.14);
+/* === KOLOM KIRI: KARTU BERTUMPUK === */
+.sr-about-visuals {
+  position: relative;
+  padding-bottom: 34px;
+  padding-right: 28px;
 }
 
-.feature-icon {
-  font-size: 2.3rem;
-  width: 68px;
-  height: 68px;
-  margin-bottom: 20px;
-  background-color: #e6ecd8;
-  border: 2px solid #8fa372;
-  border-radius: 50%;
+.sr-about-card-main {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  box-shadow: 0 14px 32px rgba(44, 26, 14, 0.14);
+  background: linear-gradient(180deg, #cbe8ff 0%, #e7f4ff 55%, #b5d69c 100%);
+}
+
+.sr-about-cloud {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 130px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.sr-about-ground {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 36%;
+  background: linear-gradient(180deg, #8ec06c 0%, #659949 100%);
+  border-radius: 50% 50% 0 0 / 45% 45% 0 0;
+}
+
+.sr-about-wayang {
+  position: absolute;
+  bottom: 4%;
+  left: 14%;
+  height: 86%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 16px rgba(34, 18, 6, 0.25));
+}
+
+.sr-about-card-overlap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(165px, 44%, 220px);
+  aspect-ratio: 16 / 11;
+  border-radius: 16px;
+  border: 4px solid #ffffff;
+  background: linear-gradient(135deg, #2b211a 0%, #443122 100%);
+  box-shadow: 0 14px 28px rgba(44, 26, 14, 0.22);
+  padding: 10px;
   display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.feature-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #3b1e08;
-  margin-bottom: 12px;
+.sr-ai-frame {
+  position: relative;
+  flex: 1;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 45%, rgba(107, 175, 93, 0.22), rgba(20, 14, 10, 0.65));
+  overflow: hidden;
 }
 
-.feature-desc {
-  font-size: 0.96rem;
-  line-height: 1.65;
-  color: #5c3d22;
+.sr-ai-box {
+  position: absolute;
+  border: 2px solid #7fe06c;
+  border-radius: 4px;
+  background: rgba(127, 224, 108, 0.14);
 }
 
-.about-cta {
-  text-align: center;
+.sr-ai-box-1 {
+  top: 22%;
+  left: 12%;
+  width: 36%;
+  height: 46%;
 }
 
-.btn-mulai-deteksi {
+.sr-ai-box-2 {
+  top: 28%;
+  right: 12%;
+  width: 34%;
+  height: 42%;
+}
+
+.sr-ai-tag {
+  position: absolute;
+  top: -16px;
+  left: -2px;
+  background: #6BAF5D;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.sr-ai-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(255, 255, 255, 0.78);
+  border-style: solid;
+}
+
+.sr-ai-corner.tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.sr-ai-corner.tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.sr-ai-corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.sr-ai-corner.br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+.sr-ai-label {
+  position: absolute;
+  left: 10px;
+  bottom: 7px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* === GARIS PEMISAH === */
+.sr-about-divider {
+  width: 1px;
+  height: 72%;
+  background: rgba(181, 122, 78, 0.24);
+}
+
+/* === KOLOM KANAN: TEKS & WATERMARK === */
+.sr-about-content {
+  position: relative;
+  z-index: 2;
+  padding-right: 12px;
+}
+
+.sr-about-watermark {
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 230px;
+  width: auto;
+  opacity: 0.1;
+  pointer-events: none;
+  user-select: none;
+  filter: sepia(0.5);
+  z-index: -1;
+}
+
+.sr-about-eyebrow {
   display: inline-block;
-  background-color: #4a230a;
-  color: #f5e6c8;
-  border: 2px solid #c9975b;
-  padding: 14px 44px;
-  border-radius: 999px;
-  font-size: 1.05rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--sr-wood, #B57A4E);
+  margin-bottom: 10px;
+}
+
+.sr-about-title {
+  margin: 0 0 16px 0;
+  font-family: 'Jawa Palsu', 'Cinzel Decorative', serif;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--sr-ink, #2C1A0E);
+  font-weight: normal;
+}
+
+.sr-about-text {
+  margin: 0 0 22px 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--sr-muted, #5C4B3E);
+  max-width: 440px;
+}
+
+.sr-about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
   font-weight: 600;
+  color: var(--sr-ink, #2C1A0E);
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  border-bottom: 1.5px solid var(--sr-ink, #2C1A0E);
+  padding-bottom: 3px;
+  transition: color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
 }
 
-.btn-mulai-deteksi:hover {
-  background-color: #633010;
-  transform: translateY(-2px);
+.sr-about-link:hover {
+  color: var(--sr-green-dark, #549147);
+  border-color: var(--sr-green-dark, #549147);
+  gap: 12px;
 }
 
-@media (max-width: 960px) {
-  .about-section {
-    padding: 72px 24px;
+@media (max-width: 900px) {
+  .sr-about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
-  .features-grid {
-    grid-template-columns: 1fr;
-    max-width: 480px;
-    margin: 0 auto 48px auto;
+  .sr-about-divider {
+    display: none;
   }
 }

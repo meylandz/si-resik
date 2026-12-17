@@ -1,59 +1,86 @@
-import React from 'react';
+﻿import React from 'react';
 import './AboutSection.css';
 
+import wayangKiri from '../assets/wayang-kiri.png';
+import gununganImg from '../assets/gunungan.png';
+import awanJalan from '../assets/awan-jalan.png';
+
 const AboutSection = () => {
-  const fiturList = [
-    {
-      judul: 'Deteksi Otomatis Real-Time',
-      deskripsi:
-        'Mengenali berbagai merek dan jenis bungkus produk minuman kemasan secara cepat melalui kamera maupun unggahan gambar/video.',
-      ikon: '🔍',
-    },
-    {
-      judul: 'Counting & Klasifikasi Merek',
-      deskripsi:
-        'Menghitung jumlah setiap bungkus produk minuman secara akurat dan mengelompokkannya berdasarkan kategori merek.',
-      ikon: '📊',
-    },
-    {
-      judul: 'Rekapitulasi & Audit Sampah',
-      deskripsi:
-        'Menyajikan data hasil perhitungan ke dalam ringkasan statistik yang rapi untuk mendukung pelaporan dan pengelolaan lingkungan.',
-      ikon: '♻️',
-    },
-  ];
+  const handleScrollNext = (e) => {
+    e.preventDefault();
+    const target =
+      document.getElementById('profil-fitur') ||
+      document.getElementById('selengkapnya');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
-    <section id="selengkapnya" className="about-section">
-      <div className="about-container">
-        {/* Header Bagian Kedua */}
-        <div className="about-header">
-          <span className="about-badge">Tentang SI-RESIK</span>
-          <h2 className="about-title">
-            Inovasi Pengelolaan & Audit Sampah Kemasan Minuman
-          </h2>
-          <p className="about-subtitle">
-            <strong>SI-RESIK</strong> memadukan teknologi kecerdasan buatan (Computer Vision)
-            dengan kearifan lokal untuk membantu proses identifikasi dan penghitungan limbah
-            bungkus produk minuman secara efisien, transparan, dan terukur.
-          </p>
-        </div>
+    <section id="tentang-siresik" className="sr-about">
+      <div className="sr-about-grid">
+        {/* Kolom Kiri: 2 Kartu Ilustrasi Bertumpuk */}
+        <div className="sr-about-visuals">
+          {/* Kartu Besar */}
+          <div className="sr-about-card-main">
+            <img src={awanJalan} alt="" aria-hidden="true" className="sr-about-cloud" />
+            <div className="sr-about-ground" aria-hidden="true" />
+            <img
+              src={wayangKiri}
+              alt="Wayang Petugas Kebersihan SI-RESIK"
+              className="sr-about-wayang"
+            />
+          </div>
 
-        {/* Kartu 3 Fitur Utama */}
-        <div id="fitur" className="features-grid">
-          {fiturList.map((item, index) => (
-            <div className="feature-card" key={index}>
-              <div className="feature-icon">{item.ikon}</div>
-              <h3 className="feature-title">{item.judul}</h3>
-              <p className="feature-desc">{item.deskripsi}</p>
+          {/* Kartu Kecil Bertumpuk (Simulasi EPR-Lens AI) */}
+          <div className="sr-about-card-overlap" aria-label="Preview Deteksi EPR-Lens AI">
+            <div className="sr-ai-frame">
+              <div className="sr-ai-box sr-ai-box-1">
+                <span className="sr-ai-tag">Sachet 98%</span>
+              </div>
+              <div className="sr-ai-box sr-ai-box-2">
+                <span className="sr-ai-tag">Sachet 96%</span>
+              </div>
+              <span className="sr-ai-corner tl" />
+              <span className="sr-ai-corner tr" />
+              <span className="sr-ai-corner bl" />
+              <span className="sr-ai-corner br" />
+              <span className="sr-ai-label">EPR-Lens AI</span>
             </div>
-          ))}
+          </div>
         </div>
 
-        {/* Tombol Aksi Menuju Fitur Deteksi */}
-        <div className="about-cta">
-          <a href="#deteksi" className="btn-mulai-deteksi">
-            Coba Deteksi Sekarang
+        {/* Garis Pemisah Vertikal Halus */}
+        <div className="sr-about-divider" aria-hidden="true" />
+
+        {/* Kolom Kanan: Teks & Watermark Gunungan */}
+        <div className="sr-about-content">
+          <img
+            src={gununganImg}
+            alt=""
+            aria-hidden="true"
+            className="sr-about-watermark"
+          />
+
+          <span className="sr-about-eyebrow">TENTANG SI-RESIK</span>
+          <h2 className="sr-about-title">
+            Memasuh <br />
+            Malaning Bumi
+          </h2>
+          <p className="sr-about-text">
+            <strong>SI-RESIK</strong> dan <strong>EPR-Lens</strong> menggunakan{' '}
+            <em>computer vision</em> berbasis AI untuk mendeteksi,
+            mengklasifikasikan, dan menghitung residu kemasan sachet secara
+            otomatis demi menjaga kelestarian lingkungan.
+          </p>
+
+          <a
+            href="#selengkapnya"
+            onClick={handleScrollNext}
+            className="sr-about-link"
+          >
+            <span>Ketahui Lebih Lanjut</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

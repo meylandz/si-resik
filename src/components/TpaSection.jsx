@@ -1,16 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import './TpaSection.css';
 
-import bgHero from '../assets/bg-hero.png';
+import bgKawung from '../assets/bg-parchment-kawung.jpeg';
 import kelirTpaImg from '../assets/kelir-tpa.png';
+import gununganIcon from '../assets/gunungan.png';
 import logoTpa from '../assets/logo-tpa.png';
+import frameMedallion from '../assets/frame-logo-medallion.png';
+import dividerLotus from '../assets/divider-lotus-gold..png';
+import btnJavaneseGold from '../assets/btn-javanese-gold.png';
 import awanJalan from '../assets/awan-jalan.png';
-import awanBawahKiri from '../assets/awan-bawah-kiri.png';
-import awanBawahKanan from '../assets/awan-bawah-kanan.png';
-import ornamenKiri from '../assets/ornamen-kiri.png';
-import ornamenKanan from '../assets/ornamen-kanan.png';
-import ornamenBawahKiri from '../assets/ornamen-bawah-kiri.png';
-import ornamenBawahKanan from '../assets/ornamen-bawah-kanan.png';
 
 const TPA_DETAILS = {
   profil: {
@@ -52,7 +50,6 @@ const TpaSection = () => {
     const el = sectionRef.current;
     if (!el) return;
 
-    /* Kelir tertutup sebentar dulu, baru membuka seperti kipas */
     const triggerOpen = () => {
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => {
@@ -92,7 +89,6 @@ const TpaSection = () => {
     };
   }, []);
 
-  /* Paralaks halus background & awan mengikuti gerakan kursor */
   const handleSectionMouseMove = (e) => {
     if (!sectionRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
@@ -108,26 +104,21 @@ const TpaSection = () => {
     sectionRef.current.style.setProperty('--g-my', '0');
   };
 
-  /* Efek 3D Tilt & Kilau Cahaya saat kursor menyentuh logo */
   const handleLogoMouseMove = (e) => {
     if (!logoWrapRef.current) return;
     const rect = logoWrapRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * 34;
-    const rotateX = (0.5 - py) * 34;
+    const rotateY = (px - 0.5) * 28;
+    const rotateX = (0.5 - py) * 28;
 
     logoWrapRef.current.style.setProperty('--logo-rx', `${rotateX.toFixed(2)}deg`);
     logoWrapRef.current.style.setProperty('--logo-ry', `${rotateY.toFixed(2)}deg`);
     logoWrapRef.current.style.setProperty('--logo-sx', `${(-rotateY * 1.1).toFixed(1)}px`);
     logoWrapRef.current.style.setProperty('--logo-sy', `${(rotateX * 1.1 + 22).toFixed(1)}px`);
-    logoWrapRef.current.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
-    logoWrapRef.current.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
   };
 
-  const handleLogoMouseEnter = () => {
-    setIsLogoHovered(true);
-  };
+  const handleLogoMouseEnter = () => setIsLogoHovered(true);
 
   const handleLogoMouseLeave = () => {
     setIsLogoHovered(false);
@@ -146,40 +137,39 @@ const TpaSection = () => {
       onMouseMove={handleSectionMouseMove}
       onMouseLeave={handleSectionMouseLeave}
     >
-      {/* Background Perkamen Bergerak + Paralaks */}
       <div className="tpa-bg-parallax" aria-hidden="true">
         <div
           className="tpa-bg"
-          style={{ backgroundImage: `url(${bgHero})` }}
+          style={{ backgroundImage: `url(${bgKawung})` }}
         />
       </div>
       <div className="tpa-parchment-tint" aria-hidden="true" />
       <div className="tpa-light-dust" aria-hidden="true" />
       <div className="tpa-vignette" aria-hidden="true" />
 
-      {/* Awan Mega Mendung Melayang Halus */}
-      <img src={awanJalan} alt="" aria-hidden="true" className="tpa-cloud tpa-cloud-top-right" />
-      <img src={awanJalan} alt="" aria-hidden="true" className="tpa-cloud tpa-cloud-drift" />
-      <img src={awanBawahKiri} alt="" aria-hidden="true" className="tpa-cloud tpa-cloud-bottom-left" />
-      <img src={awanBawahKanan} alt="" aria-hidden="true" className="tpa-cloud tpa-cloud-bottom-right" />
-
-      {/* Ornamen Ukiran 4 Sudut */}
-      <img src={ornamenKiri} alt="" aria-hidden="true" className="tpa-corner tpa-top-left" />
-      <img src={ornamenKanan} alt="" aria-hidden="true" className="tpa-corner tpa-top-right" />
-      <img src={ornamenBawahKiri} alt="" aria-hidden="true" className="tpa-corner tpa-bottom-left" />
-      <img src={ornamenBawahKanan} alt="" aria-hidden="true" className="tpa-corner tpa-bottom-right" />
-
-      {/* Navigasi Atas */}
       <header className="tpa-navbar">
+        <a href="#beranda" className="tpa-nav-brand">
+          <img src={gununganIcon} alt="" aria-hidden="true" className="tpa-nav-brand-icon" />
+          <div className="tpa-nav-brand-text">
+            <span>DETEKSI</span>
+            <span>BUNGKUS</span>
+          </div>
+        </a>
+
         <nav className="tpa-nav-menu" aria-label="Navigasi Bagian Profil TPA">
           <a href="#beranda" className="tpa-nav-link">Beranda</a>
-          <a href="#selengkapnya" className="tpa-nav-link">Tentang</a>
+          <a href="#selengkapnya" className="tpa-nav-link is-active">Tentang</a>
           <a href="#fitur" className="tpa-nav-link">Fitur</a>
-          <a href="#deteksi" className="tpa-nav-pill">Mulai Deteksi</a>
+          <a
+            href="#deteksi"
+            className="tpa-nav-btn-gold"
+            style={{ backgroundImage: `url(${btnJavaneseGold})` }}
+          >
+            Mulai Deteksi
+          </a>
         </nav>
       </header>
 
-      {/* KONTEN UTAMA TPA GRIYO MULYO */}
       <div className="tpa-stage">
         <div className="tpa-top-grid">
           <div className="tpa-logo-col">
@@ -191,14 +181,32 @@ const TpaSection = () => {
               onMouseLeave={handleLogoMouseLeave}
             >
               <div className="tpa-logo-3d-inner">
-                <img src={logoTpa} alt="Logo TPA Griyo Mulyo Sidoarjo" className="tpa-logo-img" />
-                <span className="tpa-logo-glare" aria-hidden="true" />
+                <div className="tpa-medallion-box">
+                  <img
+                    src={frameMedallion}
+                    alt=""
+                    aria-hidden="true"
+                    className="tpa-medallion-frame"
+                  />
+                  <div className="tpa-medallion-inner-plate" aria-hidden="true" />
+                  <img
+                    src={logoTpa}
+                    alt="Logo TPA Griyo Mulyo Sidoarjo"
+                    className="tpa-logo-img"
+                  />
+                </div>
               </div>
               <span className="tpa-logo-floor-shadow" aria-hidden="true" />
             </div>
           </div>
 
           <div className="tpa-text-col">
+            <img
+              src={dividerLotus}
+              alt=""
+              aria-hidden="true"
+              className="tpa-divider-img"
+            />
             <h2 className="tpa-title">
               TPA Griyo Mulyo <br />
               Kabupaten Sidoarjo
@@ -212,26 +220,28 @@ const TpaSection = () => {
           </div>
         </div>
 
-        {/* Area 3 Tombol Tab & Panel Konten Model Folder-Tab */}
         <div className={`tpa-tabs-area ${activeTab ? `has-active tab-${activeTab}` : ''}`}>
           <div className="tpa-actions">
             <button
               type="button"
-              className={`tpa-btn ${activeTab === 'profil' ? 'is-active' : ''}`}
+              style={{ backgroundImage: `url(${btnJavaneseGold})` }}
+              className={`tpa-btn-gold ${activeTab === 'profil' ? 'is-active' : ''}`}
               onClick={() => setActiveTab(activeTab === 'profil' ? null : 'profil')}
             >
               Profil dan Lokasi
             </button>
             <button
               type="button"
-              className={`tpa-btn ${activeTab === 'sistem' ? 'is-active' : ''}`}
+              style={{ backgroundImage: `url(${btnJavaneseGold})` }}
+              className={`tpa-btn-gold ${activeTab === 'sistem' ? 'is-active' : ''}`}
               onClick={() => setActiveTab(activeTab === 'sistem' ? null : 'sistem')}
             >
               Sistem Pengelolaan
             </button>
             <button
               type="button"
-              className={`tpa-btn ${activeTab === 'fasilitas' ? 'is-active' : ''}`}
+              style={{ backgroundImage: `url(${btnJavaneseGold})` }}
+              className={`tpa-btn-gold ${activeTab === 'fasilitas' ? 'is-active' : ''}`}
               onClick={() => setActiveTab(activeTab === 'fasilitas' ? null : 'fasilitas')}
             >
               Fasilitas Utama
@@ -283,9 +293,6 @@ const TpaSection = () => {
         </div>
       </div>
 
-      {/* TIRAI 2 KELIR TPA: dua salinan gambar yang sama (tegak, tanpa cermin,
-          jadi tulisan TPA GRIYO MULYO tidak terbalik).
-          Membuka seperti kipas: berputar pada satu engsel di bawah layar. */}
       <div className="tpa-curtain-stage" aria-hidden="true">
         <div className="tpa-wing wing-left">
           <div className="tpa-pose">
@@ -303,3 +310,11 @@ const TpaSection = () => {
 };
 
 export default TpaSection;
+
+
+
+
+
+
+
+

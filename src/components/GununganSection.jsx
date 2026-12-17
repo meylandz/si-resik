@@ -1,16 +1,15 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './GununganSection.css';
 
-import bgHero from '../assets/bg-hero.png';
+import bgKawung from '../assets/bg-parchment-kawung.jpeg';
 import gununganImg from '../assets/gunungan.png';
 import logoSidoarjo from '../assets/logo-kabupaten-sidoarjo.png';
+import frameMedallion from '../assets/frame-logo-medallion.png';
+import dividerLotus from '../assets/divider-lotus-gold..png';
+import btnJavaneseGold from '../assets/btn-javanese-gold.png';
+import pejabat from '../assets/pejabat.png';
+import pejabatMotto from '../assets/pejabat-1.png';
 import awanJalan from '../assets/awan-jalan.png';
-import awanBawahKiri from '../assets/awan-bawah-kiri.png';
-import awanBawahKanan from '../assets/awan-bawah-kanan.png';
-import ornamenKiri from '../assets/ornamen-kiri.png';
-import ornamenKanan from '../assets/ornamen-kanan.png';
-import ornamenBawahKiri from '../assets/ornamen-bawah-kiri.png';
-import ornamenBawahKanan from '../assets/ornamen-bawah-kanan.png';
 
 const DLHK_DETAILS = {
   visi: {
@@ -51,7 +50,6 @@ const GununganSection = () => {
     const el = sectionRef.current;
     if (!el) return;
 
-    /* Gunungan tertutup sebentar dulu, baru membuka (seperti di video) */
     const triggerOpen = () => {
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => {
@@ -91,7 +89,6 @@ const GununganSection = () => {
     };
   }, []);
 
-  /* Paralaks halus background & awan mengikuti gerakan kursor */
   const handleSectionMouseMove = (e) => {
     if (!sectionRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
@@ -107,14 +104,13 @@ const GununganSection = () => {
     sectionRef.current.style.setProperty('--g-my', '0');
   };
 
-  /* Efek 3D Tilt & Kilau Cahaya saat kursor menyentuh logo */
   const handleLogoMouseMove = (e) => {
     if (!logoWrapRef.current) return;
     const rect = logoWrapRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * 34;
-    const rotateX = (0.5 - py) * 34;
+    const rotateY = (px - 0.5) * 28;
+    const rotateX = (0.5 - py) * 28;
 
     logoWrapRef.current.style.setProperty('--logo-rx', `${rotateX.toFixed(2)}deg`);
     logoWrapRef.current.style.setProperty('--logo-ry', `${rotateY.toFixed(2)}deg`);
@@ -124,9 +120,7 @@ const GununganSection = () => {
     logoWrapRef.current.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
   };
 
-  const handleLogoMouseEnter = () => {
-    setIsLogoHovered(true);
-  };
+  const handleLogoMouseEnter = () => setIsLogoHovered(true);
 
   const handleLogoMouseLeave = () => {
     setIsLogoHovered(false);
@@ -145,40 +139,39 @@ const GununganSection = () => {
       onMouseMove={handleSectionMouseMove}
       onMouseLeave={handleSectionMouseLeave}
     >
-      {/* Background Perkamen Bergerak + Paralaks */}
       <div className="gunungan-bg-parallax" aria-hidden="true">
         <div
           className="gunungan-bg"
-          style={{ backgroundImage: `url(${bgHero})` }}
+          style={{ backgroundImage: `url(${bgKawung})` }}
         />
       </div>
       <div className="gunungan-parchment-tint" aria-hidden="true" />
       <div className="gunungan-light-dust" aria-hidden="true" />
       <div className="gunungan-vignette" aria-hidden="true" />
 
-      {/* Awan Mega Mendung Melayang Halus */}
-      <img src={awanJalan} alt="" aria-hidden="true" className="g-cloud g-cloud-top-right" />
-      <img src={awanJalan} alt="" aria-hidden="true" className="g-cloud g-cloud-drift" />
-      <img src={awanBawahKiri} alt="" aria-hidden="true" className="g-cloud g-cloud-bottom-left" />
-      <img src={awanBawahKanan} alt="" aria-hidden="true" className="g-cloud g-cloud-bottom-right" />
-
-      {/* Ornamen Ukiran 4 Sudut */}
-      <img src={ornamenKiri} alt="" aria-hidden="true" className="g-corner g-top-left" />
-      <img src={ornamenKanan} alt="" aria-hidden="true" className="g-corner g-top-right" />
-      <img src={ornamenBawahKiri} alt="" aria-hidden="true" className="g-corner g-bottom-left" />
-      <img src={ornamenBawahKanan} alt="" aria-hidden="true" className="g-corner g-bottom-right" />
-
-      {/* Navigasi Atas */}
       <header className="gunungan-navbar">
+        <a href="#beranda" className="g-nav-brand">
+          <img src={gununganImg} alt="" aria-hidden="true" className="g-nav-brand-icon" />
+          <div className="g-nav-brand-text">
+            <span>DETEKSI</span>
+            <span>BUNGKUS</span>
+          </div>
+        </a>
+
         <nav className="g-nav-menu" aria-label="Navigasi Bagian Tentang">
           <a href="#beranda" className="g-nav-link">Beranda</a>
-          <a href="#selengkapnya" className="g-nav-link">Tentang</a>
+          <a href="#selengkapnya" className="g-nav-link is-active">Tentang</a>
           <a href="#fitur" className="g-nav-link">Fitur</a>
-          <a href="#deteksi" className="g-nav-pill">Mulai Deteksi</a>
+          <a
+            href="#deteksi"
+            className="g-nav-btn-gold"
+            style={{ backgroundImage: `url(${btnJavaneseGold})` }}
+          >
+            Mulai Deteksi
+          </a>
         </nav>
       </header>
 
-      {/* KONTEN UTAMA DLHK KABUPATEN SIDOARJO */}
       <div className="dlhk-stage">
         <div className="dlhk-top-grid">
           <div className="dlhk-logo-col">
@@ -190,7 +183,19 @@ const GununganSection = () => {
               onMouseLeave={handleLogoMouseLeave}
             >
               <div className="dlhk-logo-3d-inner">
-                <img src={logoSidoarjo} alt="Logo Kabupaten Sidoarjo" className="dlhk-logo-img" />
+                <div className="dlhk-medallion-box">
+                  <img
+                    src={frameMedallion}
+                    alt=""
+                    aria-hidden="true"
+                    className="dlhk-medallion-frame"
+                  />
+                  <img
+                    src={logoSidoarjo}
+                    alt="Logo Kabupaten Sidoarjo"
+                    className="dlhk-logo-img"
+                  />
+                </div>
                 <span className="dlhk-logo-glare" aria-hidden="true" />
               </div>
               <span className="dlhk-logo-floor-shadow" aria-hidden="true" />
@@ -198,6 +203,12 @@ const GununganSection = () => {
           </div>
 
           <div className="dlhk-text-col">
+            <img
+              src={dividerLotus}
+              alt=""
+              aria-hidden="true"
+              className="dlhk-divider-img"
+            />
             <h2 className="dlhk-title">
               Dinas Lingkungan Hidup dan <br />
               Kebersihan Kabupaten Sidoarjo
@@ -211,34 +222,35 @@ const GununganSection = () => {
           </div>
         </div>
 
-        {/* Area 3 Tombol Tab & Panel Konten Model Folder-Tab */}
         <div className={`dlhk-tabs-area ${activeTab ? `has-active tab-${activeTab}` : ''}`}>
           <div className="dlhk-actions">
             <button
               type="button"
-              className={`dlhk-btn ${activeTab === 'visi' ? 'is-active' : ''}`}
+              style={{ backgroundImage: `url(${btnJavaneseGold})` }}
+              className={`dlhk-btn-gold ${activeTab === 'visi' ? 'is-active' : ''}`}
               onClick={() => setActiveTab(activeTab === 'visi' ? null : 'visi')}
             >
               Visi dan Misi
             </button>
             <button
               type="button"
-              className={`dlhk-btn ${activeTab === 'motto' ? 'is-active' : ''}`}
+              style={{ backgroundImage: `url(${btnJavaneseGold})` }}
+              className={`dlhk-btn-gold ${activeTab === 'motto' ? 'is-active' : ''}`}
               onClick={() => setActiveTab(activeTab === 'motto' ? null : 'motto')}
             >
               Motto
             </button>
             <button
               type="button"
-              className={`dlhk-btn ${activeTab === 'tujuan' ? 'is-active' : ''}`}
+              style={{ backgroundImage: `url(${btnJavaneseGold})` }}
+              className={`dlhk-btn-gold ${activeTab === 'tujuan' ? 'is-active' : ''}`}
               onClick={() => setActiveTab(activeTab === 'tujuan' ? null : 'tujuan')}
             >
               Tujuan dan Sasaran
             </button>
           </div>
 
-          {activeTab && (
-            <div className={`dlhk-detail-panel panel-${activeTab}`} role="region" aria-live="polite">
+          {activeTab && (<div className="dlhk-pejabat-row"><img src={activeTab === 'motto' ? pejabatMotto : pejabat} alt="Pejabat DLHK" className="dlhk-pejabat-img" /><div className={`dlhk-detail-panel panel-${activeTab}`} role="region" aria-live="polite">
               <button
                 type="button"
                 className="dlhk-detail-close"
@@ -277,14 +289,11 @@ const GununganSection = () => {
                   </div>
                 </div>
               )}
-            </div>
+            </div></div>
           )}
         </div>
       </div>
 
-      {/* TIRAI 2 GUNUNGAN: dua salinan gambar yang sama (tegak, tanpa cermin,
-          jadi tulisan DLHK SIDOARJO tidak terbalik).
-          Membuka seperti kipas: berputar pada satu engsel di bawah layar. */}
       <div className="gunungan-curtain-stage" aria-hidden="true">
         <div className="gunungan-wing wing-left">
           <div className="gunungan-pose">
@@ -302,3 +311,11 @@ const GununganSection = () => {
 };
 
 export default GununganSection;
+
+
+
+
+
+
+
+

@@ -1,0 +1,477 @@
+﻿.gunungan-section {
+  --g-mx: 0;
+  --g-my: 0;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 84px 24px 48px 24px;
+  font-family: 'Lora', serif;
+  background-color: #b4be86;
+  border-top: none;
+}
+
+.gunungan-navbar {
+  display: none !important;
+}
+
+.gunungan-bg-parallax {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.gunungan-bg {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transform: scaleY(-1); filter: sepia(0.28) saturate(1.18) brightness(0.86) contrast(1.04);
+}
+
+.gunungan-parchment-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(154, 168, 102, 0.54) 0%,
+    rgba(176, 186, 126, 0.44) 50%,
+    rgba(154, 168, 102, 0.54) 100%
+  );
+}
+
+.gunungan-light-dust { display: none; }
+
+.gunungan-vignette { display: none; }
+
+.g-cloud {
+  position: absolute;
+  pointer-events: none;
+  object-fit: contain;
+  z-index: 4;
+}
+
+.g-cloud-top-right { top: 24px; right: 6%; width: clamp(240px, 28vw, 400px); opacity: 0.68; }
+.g-cloud-drift { display: none; }
+.g-cloud-bottom-left { bottom: -40px; left: -10px; width: clamp(220px, 26vw, 380px); opacity: 0.85; }
+.g-cloud-bottom-right { bottom: -40px; right: -10px; width: clamp(220px, 26vw, 380px); opacity: 0.85; }
+
+.g-corner {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(28, 12, 2, 0.4));
+}
+
+.g-top-left { top: -18px; left: -6px; width: clamp(120px, 12.5vw, 190px); opacity: 0.88; }
+.g-top-right { top: -18px; right: -6px; width: clamp(120px, 12.5vw, 190px); opacity: 0.88; }
+.g-bottom-left { bottom: -14px; left: -4px; width: clamp(200px, 22vw, 340px); opacity: 0.92; }
+.g-bottom-right { bottom: -14px; right: -4px; width: clamp(200px, 22vw, 340px); opacity: 0.92; }
+
+.dlhk-stage {
+  position: relative;
+  z-index: 10;
+  width: min(92%, 1240px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 3.5vh, 38px);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.7s,
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
+}
+
+.gunungan-section.is-open .dlhk-stage {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dlhk-top-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(250px, 28vw) 1fr;
+  align-items: center;
+  gap: clamp(28px, 3.8vw, 56px);
+}
+
+.dlhk-logo-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dlhk-logo-3d-wrap {
+  --logo-rx: 0deg;
+  --logo-ry: 0deg;
+  --logo-sx: 0px;
+  --logo-sy: 16px;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 950px;
+  cursor: pointer;
+}
+
+.dlhk-logo-3d-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--logo-rx)) rotateY(var(--logo-ry)) scale(1);
+  transition: transform 0.45s ease;
+}
+
+.dlhk-logo-3d-wrap.is-hovered .dlhk-logo-3d-inner {
+  transform: rotateX(var(--logo-rx)) rotateY(var(--logo-ry)) translateZ(28px) scale(1.05);
+  transition: transform 0.08s ease-out;
+}
+
+.dlhk-medallion-box {
+  position: relative;
+  width: clamp(260px, 27vw, 380px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dlhk-medallion-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 22px rgba(30, 14, 2, 0.34));
+}
+
+.dlhk-logo-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 64%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(30, 14, 2, 0.32));
+  pointer-events: none;
+}
+
+.dlhk-logo-glare { display: none; }
+
+.dlhk-logo-floor-shadow {
+  display: block;
+  width: 66%;
+  height: 18px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(32, 16, 4, 0.38) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.dlhk-text-col {
+  text-align: left;
+  color: #2b1506;
+}
+
+.dlhk-divider-img {
+  display: block;
+  width: clamp(140px, 14vw, 195px);
+  height: auto;
+  margin-bottom: 8px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(42, 20, 4, 0.22));
+}
+
+.dlhk-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.65rem, 2.45vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.32;
+  color: #361c08;
+  margin: 0 0 14px 0;
+  text-shadow: 0 1px 0 rgba(255, 248, 224, 0.7);
+}
+
+.dlhk-desc {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.02rem, 1.32vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1.62;
+  color: #2f1909;
+  margin: 0;
+  max-width: 740px;
+}
+
+.dlhk-tabs-area {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dlhk-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.4vw, 34px);
+}
+
+.dlhk-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(54px, 6.4vh, 66px);
+  padding: 10px 24px;
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+  color: #fff6df;
+  font-family: 'Lora', serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.14rem);
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(24, 10, 2, 0.75);
+  cursor: pointer;
+  filter: drop-shadow(0 8px 14px rgba(32, 16, 4, 0.3));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.dlhk-btn-gold:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 12px 20px rgba(32, 16, 4, 0.42)) brightness(1.06);
+}
+
+.dlhk-btn-gold.is-active {
+  transform: translateY(2px) scale(1.02);
+  filter: brightness(1.12);
+}
+
+.dlhk-detail-panel {
+  position: relative;
+  width: 100%;
+  margin-top: 14px;
+  background: #fbf7d1;
+  border: 2.5px solid #2b180b;
+  border-radius: 12px;
+  padding: clamp(22px, 2.8vh, 32px) clamp(24px, 3.2vw, 44px);
+  text-align: left;
+  color: #261407;
+  box-shadow: 0 14px 28px rgba(34, 18, 4, 0.28);
+  animation: detailFadeIn 0.28s ease forwards;
+}
+
+.dlhk-visi-misi-grid {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  align-items: stretch;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.dlhk-vm-col { display: flex; flex-direction: column; justify-content: flex-start; }
+.dlhk-vm-divider { width: 2px; background-color: #3a2210; opacity: 0.85; }
+.dlhk-vm-heading { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.3rem, 1.8vw, 1.75rem); font-weight: 700; color: #2b1506; margin: 0 0 12px 0; }
+.dlhk-vm-text { font-family: 'Lora', serif; font-size: clamp(0.96rem, 1.15vw, 1.12rem); font-weight: 600; line-height: 1.7; color: #2c1809; margin: 0; }
+.dlhk-motto-box { min-height: 130px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 20px; }
+.dlhk-motto-quote { font-family: 'Lora', serif; font-size: clamp(1.55rem, 2.4vw, 2.25rem); font-weight: 600; line-height: 1.35; color: #2b1506; margin: 0; }
+.dlhk-vm-list { margin: 0; padding-left: 1.4rem; font-family: 'Lora', serif; font-size: clamp(0.96rem, 1.15vw, 1.12rem); font-weight: 600; line-height: 1.68; color: #2c1809; display: flex; flex-direction: column; gap: 6px; }
+.dlhk-detail-close { position: absolute; top: 8px; right: 14px; background: none; border: none; font-size: 1.65rem; line-height: 1; color: #4a260c; cursor: pointer; }
+
+@keyframes detailFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tirai Gunungan: menutup di tengah atas, lalu menyibak ke pojok kiri & kanan bawah di belakang ukiran */
+.gunungan-curtain-stage {
+  --g-tilt: 23deg;
+  --g-h: min(63vw, 91vh);
+  --g-apex-x: 0.4989;
+  --g-apex-y: 0.0359;
+  --g-hinge: 1.05;
+  --g-fan: 42deg;
+  --g-open-duration: 2.2s;
+  --g-open-ease: cubic-bezier(0.32, 0.05, 0.2, 1);
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: size;
+}
+
+@supports (width: 1cqw) {
+  .gunungan-curtain-stage { --g-h: min(63cqw, 91cqh); }
+}
+
+.gunungan-wing {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--g-h) * (var(--g-hinge) + 0.06));
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  transition: transform var(--g-open-duration) var(--g-open-ease);
+}
+
+.gunungan-pose {
+  position: absolute;
+  left: 0;
+  top: calc(var(--g-h) * var(--g-hinge) * -1);
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.wing-left .gunungan-pose { transform: rotate(var(--g-tilt)); }
+.wing-right .gunungan-pose { transform: rotate(calc(var(--g-tilt) * -1)); }
+
+.gunungan-img {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: calc(var(--g-h) * var(--g-apex-y) * -1);
+  height: var(--g-h);
+  width: auto;
+  max-width: none;
+  transform: translateX(calc(var(--g-apex-x) * -100%));
+  filter: drop-shadow(0 8px 20px rgba(18, 10, 2, 0.45));
+  user-select: none;
+}
+
+.gunungan-section.is-open .wing-left {
+  transform: translate3d(-42vw, 8vh, 0) rotate(calc(var(--g-fan) * -1)) scale(0.9);
+}
+
+.gunungan-section.is-open .wing-right {
+  transform: translate3d(42vw, 8vh, 0) rotate(var(--g-fan)) scale(0.9);
+}
+
+/* === CLEAN SEAMLESS OVERRIDE: TANPA UKIRAN TEPI & TANPA GARIS SAMBUNGAN === */
+.corner-ornament-top,
+.corner-ornament-bottom,
+.g-corner,
+.tpa-corner,
+.hero-diorama-vignette,
+.gunungan-vignette,
+.tpa-vignette,
+.gunungan-bg-parallax,
+.gunungan-parchment-tint,
+.tpa-bg-parallax,
+.tpa-parchment-tint {
+  display: none !important;
+}
+
+.hero-container,
+.wayang-info-section,
+.gunungan-section,
+.tpa-section {
+  background: transparent !important;
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow-x: clip;
+}
+
+/* === POLISH TAMPILAN ZOOM 100% & HAPUS AWAN STATIS === */
+.cloud-corner-top,
+.cloud-ornament-bottom,
+.depth-bottom-clouds,
+.g-cloud-bottom-left,
+.g-cloud-bottom-right,
+.g-cloud-top,
+.tpa-cloud-bottom-left,
+.tpa-cloud-bottom-right,
+.tpa-cloud-top {
+  display: none !important;
+}
+
+.hero-content {
+  padding: 84px 24px 40px 24px !important;
+  max-width: 1080px !important;
+}
+
+.gunungan-section,
+.tpa-section {
+  min-height: 100dvh;
+  padding: 84px 24px 44px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dlhk-stage,
+.tpa-stage {
+  width: min(92%, 1140px);
+  margin: 0 auto;
+}
+
+/* Pastikan gambar & mockup di dalam konten tidak meluber saat zoom 100% */
+.dlhk-stage img,
+.tpa-stage img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* === GAMBAR PEJABAT DLHK (VISI MISI, MOTTO, TUJUAN & SASARAN) === */
+.dlhk-pejabat-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  pointer-events: none;
+  animation: pejabatFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dlhk-pejabat-img {
+  height: clamp(220px, 38vh, 340px);
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 12px 20px rgba(24, 12, 2, 0.32));
+}
+
+@keyframes pejabatFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .dlhk-pejabat-img {
+    height: 190px;
+  }
+}
+
+/* === PEJABAT DI PANEL DLHK === */
+.dlhk-detail-panel { display: flex; align-items: center; gap: 24px; }
+.dlhk-detail-panel > div { flex: 1; min-width: 0; }
+.dlhk-detail-panel .dlhk-pejabat-img { height: clamp(160px, 28vh, 260px); width: auto; flex-shrink: 0; }
+@media (max-width: 700px) { .dlhk-detail-panel .dlhk-pejabat-img { height: 130px; } }
+
+/* Saat panel dibuka di layar pendek, ringkas bagian atas agar panel muat */
+@media (min-width: 901px) and (max-height: 820px) {
+  .dlhk-stage:has(.dlhk-detail-panel) { gap: 10px; }
+  .dlhk-stage:has(.dlhk-detail-panel) .dlhk-top-grid { zoom: 0.62; }
+  .dlhk-detail-panel { padding-top: 14px; padding-bottom: 14px; }
+  .dlhk-detail-panel .dlhk-pejabat-img { height: 170px; }
+}

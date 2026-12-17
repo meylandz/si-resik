@@ -1,23 +1,55 @@
+﻿:root {
+  --sr-green: #1f472e;
+  --sr-green-hover: #173623;
+  --sr-accent-green: #6BAF5D;
+  --sr-brown: #8a5624;
+  --sr-surface: #FAF7F0;
+  --sr-ink: #1e1915;
+  --sr-muted: #574b40;
+  --sr-glass: rgba(250, 247, 240, 0.62);
+  --sr-glass-border: rgba(255, 255, 255, 0.55);
+}
+
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
+html, body, #root {
   margin: 0;
   padding: 0;
   width: 100%;
+  min-height: 100vh;
+  scroll-behavior: smooth;
   overflow-x: hidden;
-  background-color: #b79c6d;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--sr-ink);
+  background-color: var(--sr-surface);
 }
 
 .app-wrapper {
+  position: relative;
   width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+}
+
+.floating-main-card {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--sr-surface);
+}
+
+.main-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.outer-bg-sky,
+.outer-bg-batik {
+  display: none;
 }

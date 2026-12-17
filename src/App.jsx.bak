@@ -1,0 +1,47 @@
+﻿import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import GlobalNavbar from './components/GlobalNavbar';
+import HeroSection from './components/HeroSection';
+import GununganSection from './components/GununganSection';
+import TpaSection from './components/TpaSection';
+import DeteksiSection from './components/DeteksiSection';
+import ProfilPage from './pages/ProfilPage';
+import bgKawung from './assets/bg-parchment-kawung.jpeg';
+import './App.css';
+
+const HomePage = () => (
+  <>
+    <HeroSection />
+    <GununganSection />
+    <TpaSection />
+  </>
+);
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div className="app-wrapper">
+        <GlobalNavbar />
+
+        <div className="seamless-cultural-canvas">
+          <div
+            className="seamless-bg-image"
+            style={{ backgroundImage: `url(${bgKawung})` }}
+            aria-hidden="true"
+          />
+          <div className="seamless-bg-tint" aria-hidden="true" />
+
+          <div className="seamless-sections">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/deteksi" element={<DeteksiSection />} />
+              <Route path="/profil" element={<ProfilPage />} />
+            </Routes>
+          </div>
+        </div>
+      </div>
+    </BrowserRouter>
+  );
+}
+
+export default App;
