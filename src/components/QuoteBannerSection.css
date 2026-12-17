@@ -1,14 +1,8 @@
 ﻿.sr-quote-banner {
-  position: relative;
-  width: 100%;
-  min-height: 250px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--sr-surface, #FAF7F0) 0%, #e9f4fc 45%, #d6ebcd 100%);
-  border-top: 1px solid rgba(181, 122, 78, 0.12);
+  display: none;
 }
 
+/* === ELEMEN LATAR (belum dipakai di JSX, dibiarkan untuk nanti) === */
 .sr-quote-scene {
   position: absolute;
   inset: 0;
@@ -90,16 +84,21 @@
   background: linear-gradient(
     90deg,
     var(--sr-surface, #FAF7F0) 0%,
-    rgba(250, 247, 240, 0.92) 34%,
-    rgba(250, 247, 240, 0) 64%
+    rgba(250, 247, 240, 0.92) 36%,
+    rgba(250, 247, 240, 0) 66%
   );
 }
 
-.sr-quote-content {
+/* === ISI TEKSNYA (nama kelas sekarang sama dengan di JSX) === */
+.sr-quote-inner {
   position: relative;
   z-index: 2;
-  padding: 40px clamp(24px, 4vw, 52px);
-  max-width: 460px;
+  width: 100%;
+  max-width: 620px;
+  margin-left: clamp(40px, 11vw, 190px);
+  margin-right: auto;
+  padding: 40px 28px 40px 0;
+  box-sizing: border-box;
 }
 
 .sr-quote-mark {
@@ -108,7 +107,7 @@
   font-size: 3rem;
   line-height: 0.6;
   color: var(--sr-green, #6BAF5D);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .sr-quote-text {
@@ -116,37 +115,20 @@
   font-family: 'Jawa Palsu', 'Cinzel Decorative', serif;
   font-size: clamp(1.65rem, 2.6vw, 2.2rem);
   line-height: 1.18;
+  font-weight: normal;
   color: var(--sr-ink, #2C1A0E);
 }
 
-.sr-quote-sub {
+.sr-quote-caption {
   margin: 0;
   font-family: 'Inter', sans-serif;
   font-size: 0.92rem;
-  color: var(--sr-muted, #5C4B3E);
+  color: var(--sr-ink, #2C1A0E);
   font-weight: 500;
-}
-
-@media (max-width: 768px) {
-  .sr-quote-banner {
-    min-height: 220px;
-  }
-
-  .sr-q-g-small {
-    display: none;
-  }
-
-  .sr-q-g-main {
-    height: 96px;
-    opacity: 0.65;
-  }
+  line-height: 1.5;
 }
 
 /* === TRANSISI HALUS KE FOOTER GELAP === */
-.sr-quote-banner {
-  padding-bottom: 36px;
-}
-
 .sr-quote-banner::after {
   content: '';
   position: absolute;
@@ -157,4 +139,24 @@
   z-index: 3;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(11, 22, 15, 0) 0%, #0b160f 100%);
+}
+
+@media (max-width: 768px) {
+  .sr-quote-banner {
+    min-height: 220px;
+  }
+
+  .sr-quote-inner {
+    margin-left: 28px;
+    padding: 36px 20px 36px 0;
+  }
+
+  .sr-q-g-small {
+    display: none;
+  }
+
+  .sr-q-g-main {
+    height: 96px;
+    opacity: 0.65;
+  }
 }

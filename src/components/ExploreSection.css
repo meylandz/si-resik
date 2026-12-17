@@ -102,6 +102,14 @@
   align-items: center;
   justify-content: center;
   perspective: 1200px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sr-carousel-stage.is-dragging {
+  cursor: grabbing;
 }
 
 .sr-eco-card {
@@ -120,10 +128,20 @@
               box-shadow 0.4s ease;
   cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.sr-eco-card * {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .sr-eco-card.pos-center {
-  transform: translateX(0) scale(1.04);
+  transform: translateX(0) scale(1);
   z-index: 5;
   opacity: 1;
   box-shadow: 0 26px 58px rgba(30, 25, 21, 0.2);
@@ -172,6 +190,7 @@
   font-size: 0.72rem;
   font-weight: 600;
   border: 1px solid rgba(181, 122, 78, 0.18);
+  pointer-events: none;
 }
 
 /* === VISUAL ART DI DALAM KARTU === */
@@ -183,6 +202,14 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  pointer-events: none;
+}
+
+.exp-art img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
 
 .exp-art-tentang {
@@ -209,8 +236,24 @@
   background: linear-gradient(180deg, #e5f2df 0%, #b8d8ab 100%);
 }
 
+/* === CARD MOTTO: LOGO HAMEMAYU FULL, LATAR PUTIH === */
 .exp-art-motto {
-  background: linear-gradient(180deg, #f6ece0 0%, #dfc3a4 100%);
+  background: #ffffff;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-art-hamemayu {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 10px;
+  box-sizing: border-box;
+  background: transparent;
+  image-rendering: auto;
 }
 
 .exp-art-watermark {
@@ -286,6 +329,7 @@
   border-radius: 999px;
 }
 
+/* === CARD TPA: KELIR TPA === */
 .exp-art-tpa {
   background: linear-gradient(180deg, #d7eefc 0%, #98c783 100%);
   flex-direction: column;
@@ -295,9 +339,11 @@
 }
 
 .exp-art-tpa-icon {
-  height: 130px;
-  opacity: 0.85;
+  height: 150px;
+  max-width: 85%;
+  opacity: 1;
   object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(30, 25, 21, 0.2));
 }
 
 .exp-tpa-badge-visual {
@@ -316,6 +362,7 @@
   display: flex;
   flex-direction: column;
   background: #ffffff;
+  overflow: hidden;
 }
 
 .sr-eco-body h3 {
@@ -371,21 +418,21 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .sr-eco-cta:hover {
   background-color: #549147;
-  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(84, 145, 71, 0.35);
 }
 
 /* === FOOTER KONTROL === */
 .sr-explore-footer {
+  margin-top: 28px;
+  width: 100%;
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
 }
 
 .sr-quick-ai-btn {
@@ -406,7 +453,8 @@
 .sr-carousel-controls {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
 }
 
 .sr-carousel-controls button {

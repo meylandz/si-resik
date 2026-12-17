@@ -1,22 +1,60 @@
-﻿import React, { useState } from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import './DetailModal.css';
-
-import pejabatImg from '../assets/pejabat.png';
-import pejabat1Img from '../assets/pejabat-1.png';
 import wayangKiri from '../assets/wayang-kiri.png';
 import gununganImg from '../assets/gunungan.png';
+import logoHamemayu from '../assets/logo-hamemayu.png';
+
+const SIMPUL = [
+  {
+    num: 'SIMPUL 01',
+    title: 'Produsen FMCG',
+    desc: 'Kontribusi pendanaan EPR berbasis data tervalidasi.',
+    tone: 'green'
+  },
+  {
+    num: 'SIMPUL 02',
+    title: 'Konsumen',
+    desc: 'Pemilahan kemasan sachet dari sumber rumah tangga.',
+    tone: 'blue'
+  },
+  {
+    num: 'SIMPUL 03',
+    title: 'TPS3R DLH Sidoarjo',
+    desc: 'Pemindaian AI pencegah kebocoran delta sungai.',
+    tone: 'orange'
+  },
+  {
+    num: 'SIMPUL 04',
+    title: 'Daur Ulang & RDF',
+    desc: 'Konversi residu menjadi energi alternatif bernilai.',
+    tone: 'green'
+  }
+];
 
 const DetailModal = ({ detailId, onClose }) => {
-  const [mottoTab, setMottoTab] = useState('motto');
-
   if (!detailId) return null;
 
+  const isMotto = detailId === 'motto';
+
   return (
-    <div className="sr-modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="sr-modal-card" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="sr-modal-close" onClick={onClose} aria-label="Tutup">
-          ×
+    <div
+      className="sr-modal-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        className={`sr-modal-card ${isMotto ? 'sr-modal-card-wide' : ''}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          className="sr-modal-close"
+          onClick={onClose}
+          aria-label="Tutup"
+        >
+          &times;
         </button>
 
         {detailId === 'tentang' && (
@@ -25,14 +63,13 @@ const DetailModal = ({ detailId, onClose }) => {
               <span className="sr-modal-eyebrow">FILOSOFI &amp; INOVASI</span>
               <h3>Tentang SI-RESIK</h3>
               <p>
-                Berlandaskan nilai luhur Jawa <strong>Memasuh Malaning Bumi</strong>,
-                SI-RESIK hadir sebagai ekosistem audit residu kemasan sachet berbasis
-                Computer Vision (YOLOv8 &amp; OODGuard) untuk membantu TPS3R dan
-                DLHK Kabupaten Sidoarjo memantau data sampah secara transparan.
+                Berlandaskan nilai luhur Jawa{' '}
+                <strong>Hamemayu Hayuning Bawana</strong>, SI-RESIK (EPR-Lens)
+                hadir sebagai sistem audit merek dan pelaporan EPR-ESG berbasis
+                Computer Vision (YOLOv8 &amp; XAI) untuk menelusuri residu
+                sachet multilayer secara transparan dan mendukung TPS3R serta
+                DLH Kabupaten Sidoarjo.
               </p>
-              <Link to="/deteksi" className="sr-modal-cta" onClick={onClose}>
-                Coba EPR-Lens AI →
-              </Link>
             </div>
             <div className="sr-modal-media">
               <img src={wayangKiri} alt="Wayang SI-RESIK" />
@@ -40,79 +77,35 @@ const DetailModal = ({ detailId, onClose }) => {
           </div>
         )}
 
-        {detailId === 'dlhk' && (
-          <div className="sr-modal-body">
-            <div className="sr-modal-text">
-              <span className="sr-modal-eyebrow">DLHK KABUPATEN SIDOARJO</span>
-              <h3>Visi &amp; Misi</h3>
-              <div className="sr-modal-two-col">
-                <div>
-                  <h4>VISI</h4>
-                  <p>
-                    Terwujudnya Kabupaten Sidoarjo yang Sejahtera, Maju,
-                    Berkarakter, dan Berkelanjutan.
-                  </p>
-                </div>
-                <div>
-                  <h4>MISI</h4>
-                  <p>
-                    Membangun Infrastruktur Ekonomi dan Sosial yang Modern dan
-                    Berkeadilan dengan Memperhatikan Keberlanjutan Lingkungan.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="sr-modal-media">
-              <img src={pejabatImg} alt="Pejabat DLHK Sidoarjo" />
-            </div>
-          </div>
-        )}
+        {isMotto && (
+          <div className="sr-philo">
+            <span className="sr-philo-eyebrow">
+              03 &bull; FILOSOFI &amp; NILAI LOKAL JAWA
+            </span>
+            <h3 className="sr-philo-title">Filosofi Hamemayu Hayuning Bawana</h3>
 
-        {detailId === 'motto' && (
-          <div className="sr-modal-body">
-            <div className="sr-modal-text">
-              <span className="sr-modal-eyebrow">KOMITMEN PELAYANAN</span>
-              <div className="sr-modal-tabs">
-                <button
-                  type="button"
-                  className={mottoTab === 'motto' ? 'is-active' : ''}
-                  onClick={() => setMottoTab('motto')}
-                >
-                  Motto Pelayanan
-                </button>
-                <button
-                  type="button"
-                  className={mottoTab === 'tujuan' ? 'is-active' : ''}
-                  onClick={() => setMottoTab('tujuan')}
-                >
-                  Tujuan &amp; Sasaran
-                </button>
+            <div className="sr-philo-grid">
+              <div className="sr-philo-main">
+                <img
+                  src={logoHamemayu}
+                  alt="Motif Batik Kawung Hamemayu Hayuning Bawana"
+                  className="sr-philo-logo"
+                />
+                <p className="sr-philo-caption">
+                  Motif Batik Kawung: Empat simpul sirkular selaras tak
+                  terputus.
+                </p>
               </div>
 
-              {mottoTab === 'motto' ? (
-                <>
-                  <h3>Motto DLHK Sidoarjo</h3>
-                  <p>
-                    &ldquo;Melayani dengan Cepat, Tepat, Transparan, dan Peduli
-                    Kelestarian Lingkungan untuk Sidoarjo Bersih dan Hijau.&rdquo;
-                  </p>
-                </>
-              ) : (
-                <>
-                  <h3>Tujuan &amp; Sasaran</h3>
-                  <ul className="sr-modal-list">
-                    <li>Meningkatkan kualitas pengelolaan sampah dan pengurangan residu di tingkat TPS3R.</li>
-                    <li>Mewujudkan tata kelola lingkungan hidup berbasis data yang akurat.</li>
-                    <li>Mendorong kolaborasi masyarakat, pemerintah, dan produsen melalui skema EPR.</li>
-                  </ul>
-                </>
-              )}
-            </div>
-            <div className="sr-modal-media">
-              <img
-                src={mottoTab === 'motto' ? pejabat1Img : pejabatImg}
-                alt="Pelayanan DLHK Sidoarjo"
-              />
+              {SIMPUL.map((s) => (
+                <div key={s.num} className="sr-philo-node">
+                  <span className={`sr-philo-node-num tone-${s.tone}`}>
+                    {s.num}
+                  </span>
+                  <h4>{s.title}</h4>
+                  <p>{s.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
         )}
@@ -120,14 +113,20 @@ const DetailModal = ({ detailId, onClose }) => {
         {detailId === 'tpa' && (
           <div className="sr-modal-body">
             <div className="sr-modal-text">
-              <span className="sr-modal-eyebrow">INFRASTRUKTUR PERSAMPAHAN</span>
+              <span className="sr-modal-eyebrow">
+                INFRASTRUKTUR &amp; EKONOMI SIRKULAR
+              </span>
               <h3>TPA Griyo Mulyo, Jabon</h3>
               <p>
-                TPA Griyo Mulyo adalah fasilitas pengolahan sampah terpadu di
-                Kabupaten Sidoarjo yang mengelola aliran residu dari TPS3R secara
-                terstruktur, mendukung pemilahan, serta mengurangi beban timbulan
-                kemasan sachet di lingkungan.
+                Residu sachet multilayer (PET/ALU/PE) yang tidak bernilai jual
+                tinggi kerap berakhir menumpuk di TPA Griyo Mulyo Jabon atau
+                bocor ke sungai dan pesisir Sidoarjo. Melalui alur TPS3R dan
+                konversi RDF/Pirolisis, aliran residu dapat dipantau dan
+                dimanfaatkan lebih terarah.
               </p>
+              <Link to="/deteksi" className="sr-modal-cta" onClick={onClose}>
+                Pantau Alur Deteksi &rarr;
+              </Link>
             </div>
             <div className="sr-modal-media">
               <img src={gununganImg} alt="Ornamen Gunungan" />

@@ -1,25 +1,25 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ExploreSection.css';
-
 import bgKawung from '../assets/bg-parchment-kawung.jpeg';
 import wayangKiri from '../assets/wayang-kiri.png';
 import ornamentGapura from '../assets/ornament-gapura.png';
 import gununganImg from '../assets/gunungan.png';
 import pejabatImg from '../assets/pejabat.png';
-import pejabat2Img from '../assets/pejabat-1.png';
+import logoHamemayu from '../assets/logo-hamemayu.png';
+import kelirTpaImg from '../assets/kelir-tpa.png';
 
 const ECOSYSTEM_CARDS = [
   {
     id: 'tentang',
     num: '01/05',
     title: 'Tentang SI-RESIK',
-    subtitle: 'Filosofi Memasuh Malaning Bumi',
+    subtitle: 'Filosofi Hamemayu Hayuning Bawana',
     category: 'Lingkungan',
     tags: ['Filosofi & Nilai', 'Budaya Jawa'],
     ctaText: 'Lihat Detail',
     route: null,
-    theme: 'exp-theme-tentang',
+    theme: 'exp-theme-tentang'
   },
   {
     id: 'dlhk',
@@ -28,9 +28,9 @@ const ECOSYSTEM_CARDS = [
     subtitle: 'Visi, Misi & Program Dinas',
     category: 'Instansi',
     tags: ['Visi & Misi', 'Sidoarjo'],
-    ctaText: 'Buka Visi & Misi',
+    ctaText: 'Kunjungi Profil',
     route: null,
-    theme: 'exp-theme-dlhk',
+    theme: 'exp-theme-dlhk'
   },
   {
     id: 'epr',
@@ -41,18 +41,18 @@ const ECOSYSTEM_CARDS = [
     tags: ['YOLOv8', 'Real-Time', 'TPS3R'],
     ctaText: 'Mulai Deteksi Sekarang',
     route: '/deteksi',
-    theme: 'exp-theme-epr',
+    theme: 'exp-theme-epr'
   },
   {
     id: 'motto',
     num: '04/05',
-    title: 'Motto & Sasaran',
-    subtitle: 'Pelayanan Cepat & Transparan',
-    category: 'Instansi',
-    tags: ['Komitmen Pelayanan', 'Sasaran'],
-    ctaText: 'Buka Motto & Sasaran',
+    title: 'Hamemayu Hayuning Bawana',
+    subtitle: 'Nilai Luhur & Motif Kawung',
+    category: 'Lingkungan',
+    tags: ['Filosofi & Nilai', 'Motif Kawung'],
+    ctaText: 'Lihat Detail',
     route: null,
-    theme: 'exp-theme-motto',
+    theme: 'exp-theme-motto'
   },
   {
     id: 'tpa',
@@ -63,15 +63,22 @@ const ECOSYSTEM_CARDS = [
     tags: ['Lokasi & Operasional', 'Jabon'],
     ctaText: 'Lihat Profil TPA',
     route: null,
-    theme: 'exp-theme-tpa',
-  },
+    theme: 'exp-theme-tpa'
+  }
 ];
 
 const CATEGORIES = ['Instansi', 'Lingkungan', 'AI'];
+const SWIPE_THRESHOLD = 55;
 
 const ExploreSection = ({ onSelectDetail }) => {
   const [activeIndex, setActiveIndex] = useState(2); // Default: 03/05 EPR-Lens AI
   const [activeCategory, setActiveCategory] = useState(null);
+
+  // State untuk gesture geser kiri / kanan (mouse & touch)
+  const dragStartXRef = useRef(null);
+  const suppressClickRef = useRef(false);
+  const [dragOffsetX, setDragOffsetX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
   const handlePrev = () => {
     setActiveCategory(null);
@@ -89,6 +96,48 @@ const ExploreSection = ({ onSelectDetail }) => {
     if (idx !== -1) setActiveIndex(idx);
   };
 
+  const handlePointerDown = (e) => {
+    if (e.target.closest('button, a')) return;
+    dragStartXRef.current = e.clientX;
+    suppressClickRef.current = false;
+    setIsDragging(true);
+    setDragOffsetX(0);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isDragging || dragStartXRef.current === null) return;
+    const deltaX = e.clientX - dragStartXRef.current;
+    if (Math.abs(deltaX) > 8) {
+      suppressClickRef.current = true;
+    }
+    const clamped = Math.max(-180, Math.min(180, deltaX));
+    setDragOffsetX(clamped);
+  };
+
+  const finishSwipe = (e) => {
+    if (!isDragging || dragStartXRef.current === null) return;
+    const deltaX = e.clientX - dragStartXRef.current;
+
+    setIsDragging(false);
+    setDragOffsetX(0);
+    dragStartXRef.current = null;
+
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+
+    if (deltaX <= -SWIPE_THRESHOLD) {
+      handleNext();
+    } else if (deltaX >= SWIPE_THRESHOLD) {
+      handlePrev();
+    }
+
+    setTimeout(() => {
+      suppressClickRef.current = false;
+    }, 0);
+  };
+
   const getOffset = (index) => {
     const total = ECOSYSTEM_CARDS.length;
     let diff = index - activeIndex;
@@ -97,27 +146,89 @@ const ExploreSection = ({ onSelectDetail }) => {
     return diff;
   };
 
+  const getCardDragStyle = (offset) => {
+    if (!isDragging || dragOffsetX === 0) return undefined;
+
+    const baseX =
+      offset === 0
+        ? 0
+        : offset === -1
+        ? -255
+        : offset === 1
+        ? 255
+        : offset === -2
+        ? -465
+        : 465;
+
+    const baseScale =
+      offset === 0
+        ? 1
+        : Math.abs(offset) === 1
+        ? 0.89
+        : 0.76;
+
+    const scaleBoost =
+      offset === 0
+        ? Math.max(0.96, 1 - Math.abs(dragOffsetX) * 0.0004)
+        : baseScale;
+
+    return {
+      transform: `translateX(${baseX + dragOffsetX}px) scale(${scaleBoost})`,
+      transition: 'none'
+    };
+  };
+
   const renderCardArt = (card) => {
     if (card.id === 'tentang') {
       return (
         <div className="exp-art exp-art-tentang">
-          <img src={ornamentGapura} alt="" className="exp-art-bg-gapura" />
-          <img src={wayangKiri} alt="Wayang SI-RESIK" className="exp-art-wayang" />
+          <img
+            src={ornamentGapura}
+            alt=""
+            draggable={false}
+            onDragStart={(e) => e.preventDefault()}
+            className="exp-art-bg-gapura"
+          />
+          <img
+            src={wayangKiri}
+            alt="Wayang SI-RESIK"
+            draggable={false}
+            onDragStart={(e) => e.preventDefault()}
+            className="exp-art-wayang"
+          />
         </div>
       );
     }
     if (card.id === 'dlhk') {
       return (
         <div className="exp-art exp-art-dlhk">
-          <img src={gununganImg} alt="" className="exp-art-watermark" />
-          <img src={pejabatImg} alt="Pejabat DLHK Sidoarjo" className="exp-art-pejabat" />
+          <img
+            src={gununganImg}
+            alt=""
+            draggable={false}
+            onDragStart={(e) => e.preventDefault()}
+            className="exp-art-watermark"
+          />
+          <img
+            src={pejabatImg}
+            alt="Pejabat DLHK Sidoarjo"
+            draggable={false}
+            onDragStart={(e) => e.preventDefault()}
+            className="exp-art-pejabat"
+          />
         </div>
       );
     }
     if (card.id === 'epr') {
       return (
         <div className="exp-art exp-art-epr">
-          <img src={wayangKiri} alt="Wayang EPR-Lens" className="exp-art-wayang-ai" />
+          <img
+            src={wayangKiri}
+            alt="Wayang EPR-Lens"
+            draggable={false}
+            onDragStart={(e) => e.preventDefault()}
+            className="exp-art-wayang-ai"
+          />
           <div className="exp-ai-overlay" aria-hidden="true">
             <span className="exp-bbox b1"><em>Sachet 98%</em></span>
             <span className="exp-bbox b2"><em>Sachet 96%</em></span>
@@ -130,14 +241,25 @@ const ExploreSection = ({ onSelectDetail }) => {
     if (card.id === 'motto') {
       return (
         <div className="exp-art exp-art-motto">
-          <img src={gununganImg} alt="" className="exp-art-watermark" />
-          <img src={pejabat2Img} alt="Motto Pelayanan DLHK" className="exp-art-pejabat" />
+          <img
+            src={logoHamemayu}
+            alt="Logo Filosofi Hamemayu Hayuning Bawana"
+            draggable={false}
+            onDragStart={(e) => e.preventDefault()}
+            className="exp-art-hamemayu"
+          />
         </div>
       );
     }
     return (
       <div className="exp-art exp-art-tpa">
-        <img src={gununganImg} alt="" className="exp-art-tpa-icon" />
+        <img
+          src={kelirTpaImg}
+          alt="Kelir TPA Griyo Mulyo"
+          draggable={false}
+          onDragStart={(e) => e.preventDefault()}
+          className="exp-art-tpa-icon"
+        />
         <div className="exp-tpa-badge-visual">TPS3R &rarr; TPA Griyo Mulyo</div>
       </div>
     );
@@ -152,13 +274,12 @@ const ExploreSection = ({ onSelectDetail }) => {
       />
 
       <div className="sr-explore-inner">
-        {/* Header Editorial + Filter Kategori */}
         <div className="sr-explore-header">
           <div className="sr-explore-title-wrap">
             <p className="sr-explore-italic">Jelajahi ekosistem</p>
             <h2 className="sr-explore-title">SI-RESIK</h2>
             <p className="sr-explore-sub">
-              Sistem Ketertelusuran Residu Sampah Sidoarjo &bull; Memasuh Malaning Bumi
+              Sistem Ketertelusuran Residu Sampah Sidoarjo &bull; Hamemayu Hayuning Bawana
             </p>
           </div>
 
@@ -176,8 +297,15 @@ const ExploreSection = ({ onSelectDetail }) => {
           </div>
         </div>
 
-        {/* Panggung Karosel 5 Kartu 3D */}
-        <div className="sr-carousel-stage">
+        {/* Panggung Karosel 5 Kartu 3D dengan Respons Geser Kiri/Kanan */}
+        <div
+          className={`sr-carousel-stage ${isDragging ? 'is-dragging' : ''}`}
+          onDragStart={(e) => e.preventDefault()}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishSwipe}
+          onPointerCancel={finishSwipe}
+        >
           {ECOSYSTEM_CARDS.map((card, idx) => {
             const offset = getOffset(idx);
             const isCenter = offset === 0;
@@ -195,13 +323,16 @@ const ExploreSection = ({ onSelectDetail }) => {
             return (
               <article
                 key={card.id}
+                style={getCardDragStyle(offset)}
+                draggable={false}
+                onDragStart={(e) => e.preventDefault()}
                 className={`sr-eco-card ${card.theme} ${posClass} ${isCenter ? 'is-center' : ''}`}
                 onClick={() => {
+                  if (suppressClickRef.current) return;
                   if (!isCenter) setActiveIndex(idx);
                 }}
               >
                 <span className="sr-eco-num">{card.num}</span>
-
                 {renderCardArt(card)}
 
                 <div className="sr-eco-body">
@@ -242,27 +373,17 @@ const ExploreSection = ({ onSelectDetail }) => {
           })}
         </div>
 
-        {/* Kontrol Navigasi Bawah */}
         <div className="sr-explore-footer">
-          <Link to="/deteksi" className="sr-quick-ai-btn">
-            <span aria-hidden="true">✦</span>
-            <span>AI Deteksi</span>
-          </Link>
-
           <div className="sr-carousel-controls">
             <button type="button" onClick={handlePrev} aria-label="Kartu sebelumnya">
-              ←
+              &larr;
             </button>
             <span className="sr-carousel-counter">
               {ECOSYSTEM_CARDS[activeIndex].num}
             </span>
             <button type="button" onClick={handleNext} aria-label="Kartu berikutnya">
-              →
+              &rarr;
             </button>
-          </div>
-
-          <div className="sr-explore-caption">
-            Ekosistem Audit Residu Sidoarjo
           </div>
         </div>
       </div>
@@ -271,4 +392,3 @@ const ExploreSection = ({ onSelectDetail }) => {
 };
 
 export default ExploreSection;
-

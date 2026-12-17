@@ -1,28 +1,27 @@
 ﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HeroSection.css';
-
 import bgSplash from '../assets/bg-splash-siresik.jpeg';
 
 const FEATURED_SLIDES = [
   {
-    num: '01 / 03',
+    num: '01/03',
     title: 'EPR-Lens AI',
     desc: 'Deteksi sachet & counting kemasan real-time',
-    badge: 'YOLOv8',
+    badge: 'YOLOv8'
   },
   {
-    num: '02 / 03',
+    num: '02/03',
     title: 'DLHK Sidoarjo',
     desc: 'Visi, misi, dan transparansi audit lingkungan',
-    badge: 'Instansi',
+    badge: 'Instansi'
   },
   {
-    num: '03 / 03',
+    num: '03/03',
     title: 'TPA Griyo Mulyo',
     desc: 'Pemantauan aliran residu kemasan terpadu',
-    badge: 'TPS3R',
-  },
+    badge: 'TPS3R'
+  }
 ];
 
 const HeroSection = () => {
@@ -52,22 +51,23 @@ const HeroSection = () => {
       className="sr-splash"
       style={{ backgroundImage: `url(${bgSplash})` }}
     >
-      {/* Gradasi lembut sisi kiri agar teks tajam dan mudah dibaca */}
       <div className="sr-splash-scrim" aria-hidden="true" />
 
       <div className="sr-splash-inner">
         {/* Bagian Tengah-Kiri: Tipografi Hero */}
         <div className="sr-splash-hero">
           <span className="sr-splash-eyebrow">
-            COMPUTER VISION &mdash; AUDIT RESIDU &mdash; BUDAYA JAWA
+            EPR Lens - Budaya Jawa
           </span>
 
           <h1 className="sr-splash-title">
             <span className="sr-title-dark">SI-RESIK</span>
             <br />
-            <span className="sr-title-dark">Memasuh</span>
+            <span className="sr-title-dark">Hamemayu</span>
             <br />
-            <span className="sr-title-brown">Malaning Bumi</span>
+            <span className="sr-title-dark">Hayuning</span>
+            <br />
+            <span className="sr-title-brown">Bawana</span>
           </h1>
 
           <p className="sr-splash-subtitle">
@@ -98,7 +98,6 @@ const HeroSection = () => {
 
         {/* Bagian Bawah: 3 Kartu Kaca Buram Melayang */}
         <div className="sr-splash-cards">
-          {/* Kartu 1: Featured Project Slider */}
           <div className="sr-glass-card sr-card-featured">
             <div className="sr-card-featured-top">
               <span className="sr-featured-label">FEATURED PROJECT</span>
@@ -125,20 +124,21 @@ const HeroSection = () => {
                       />
                     ))}
                   </div>
+
                   <div className="sr-arrows">
                     <button
                       type="button"
                       onClick={prevSlide}
                       aria-label="Slide sebelumnya"
                     >
-                      ←
+                      &larr;
                     </button>
                     <button
                       type="button"
                       onClick={nextSlide}
                       aria-label="Slide berikutnya"
                     >
-                      →
+                      &rarr;
                     </button>
                   </div>
                 </div>
@@ -146,26 +146,24 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* Kartu 2: Ringkasan Metrik */}
           <div className="sr-glass-card sr-card-metrics">
             <div className="sr-metric-item">
-              <span className="sr-metric-icon" aria-hidden="true">◎</span>
+              <span className="sr-metric-icon" aria-hidden="true">◈</span>
               <strong>YOLOv8</strong>
               <span>Deteksi Sachet</span>
             </div>
             <div className="sr-metric-item">
-              <span className="sr-metric-icon" aria-hidden="true">◈</span>
+              <span className="sr-metric-icon" aria-hidden="true">❖</span>
               <strong>TPS3R</strong>
               <span>Sidoarjo</span>
             </div>
             <div className="sr-metric-item">
-              <span className="sr-metric-icon" aria-hidden="true">◉</span>
+              <span className="sr-metric-icon" aria-hidden="true">◎</span>
               <strong>Real-Time</strong>
               <span>Counting</span>
             </div>
           </div>
 
-          {/* Kartu 3: Dark CTA Card */}
           <Link to="/deteksi" className="sr-glass-card sr-card-dark-cta">
             <div className="sr-dark-cta-top">
               <h3>
@@ -184,4 +182,3 @@ const HeroSection = () => {
 };
 
 export default HeroSection;
-
