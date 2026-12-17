@@ -1,244 +1,249 @@
-import React, { useEffect, useState } from 'react';
-import './DeteksiSection.css';
-import { YOLO_MODELS } from '../services/mockDetection';
-import UploadModePanel from './UploadModePanel';
-import BrowserCameraPanel from './BrowserCameraPanel';
-import OpenCvCameraPanel from './OpenCvCameraPanel';
+﻿import React, { useState, useRef, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import "../pages/DashboardPage.css";
+import "./DeteksiSection.css";
 
-import bgDeteksi from '../assets/bg-deteksi.png';
-import sidebarDeteksi from '../assets/sidebar-deteksi.png';
-import kapalApiImg from '../assets/kapal-api.png';
-import goodDayImg from '../assets/good-day.png';
-import kopiLuwakImg from '../assets/kopi-luwak.png';
-
-const RECOGNIZED_CLASSES = [
-  'Kapal Api Special Mix',
-  'Good Day Cappuccino',
-  'Good Day Mocacinno',
-  'Luwak White Koffie',
-  'Luwak Kopi + Gula',
-  'Indocafe Coffeemix',
-  'Torabika Creamy Latte',
-  'ABC Susu'
+const DAFTAR_KELAS = [
+  "Kapal Api Special Mix",
+  "Good Day Cappuccino",
+  "Luwak White Koffie",
+  "Indocafe Coffeemix",
+  "ABC Susu",
+  "Torabika Creamy Latte",
+  "Luwak Kopi + Gula",
+  "Lainnya",
 ];
 
-const DeteksiSection = () => {
-  const [inputMethod, setInputMethod] = useState('upload');
-  const [selectedModel, setSelectedModel] = useState('');
-  const [isModelDropdownOpen, setIsModelDropdownOpen] = useState(false);
-  const [isClassDropdownOpen, setIsClassDropdownOpen] = useState(false);
+const MODEL_OPTIONS = [
+  "yolov8s-siresik-best.pt",
+  "yolov8m-siresik-v2.pt",
+  "yolov8n-siresik-lite.pt",
+];
 
+export default function DeteksiSection() {
+  const navigate = useNavigate();
+  const fileInputRef = useRef(null);
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
+
+  const [metodeInput, setMetodeInput] = useState("upload");
   const [confidence, setConfidence] = useState(0.5);
-  const [minBboxArea, setMinBboxArea] = useState(1500);
-  const [oodGuardEnabled, setOodGuardEnabled] = useState(true);
+  const [minArea, setMinArea] = useState(1500);
+  const [oodGuard, setOodGuard] = useState(true);
   const [oodThreshold, setOodThreshold] = useState(0.5);
-  const [countingLinePos, setCountingLinePos] = useState(0.5);
+  const [countingLine, setCountingLine] = useState(50);
+  const [modelPath, setModelPath] = useState(MODEL_OPTIONS[0]);
+  const [showKelas, setShowKelas] = useState(false);
 
-  const [result, setResult] = useState(null);
-  const [history, setHistory] = useState([]);
-  const [showHistory, setShowHistory] = useState(false);
+  // State Upload
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState("");
+  const [isDragging, setIsDragging] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [hasilDeteksi, setHasilDeteksi] = useState(null);
+
+  // State Browser Camera
+  const [camActive, setCamActive] = useState(false);
+  const [camError, setCamError] = useState("");
+
+  // State OpenCV Local
+  const [cvSource, setCvSource] = useState("0");
+  const [cvRunning, setCvRunning] = useState(false);
+
+  // Matikan webcam jika pindah mode atau keluar halaman
+  const stopBrowserCam = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setCamActive(false);
+  };
 
   useEffect(() => {
-    setResult(null);
-  }, [inputMethod]);
+    if (metodeInput !== "browser") {
+      stopBrowserCam();
+    }
+    if (metodeInput !== "opencv") {
+      setCvRunning(false);
+    }
+    return () => stopBrowserCam();
+  }, [metodeInput]);
 
-  const handleAdjustMinArea = (delta) => {
-    setMinBboxArea((prev) => Math.max(0, Number(prev || 0) + delta));
-  };
-
-  const handleDetectionComplete = (detResult, historyEntry) => {
-    setResult(detResult);
-    if (historyEntry) {
-      setHistory((prev) => [
-        { id: Date.now(), ...historyEntry },
-        ...prev.slice(0, 7)
-      ]);
+  const startBrowserCam = async () => {
+    setCamError("");
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment" },
+        audio: false,
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+      setCamActive(true);
+    } catch {
+      setCamError("Tidak dapat mengakses kamera browser. Pastikan izin kamera sudah diaktifkan.");
     }
   };
 
-  const renderDescription = () => {
-    if (inputMethod === 'browser-cam') {
-      return (
-        <p className="deteksi-main-desc">
-          Kamera dibuka dari browser pengguna (WebRTC). Jika Video tidak muncul di
-          Streamlit Cloud, tambahkan TURN server di secrets (<code>ice_servers</code>) atau
-          gunakan mode Upload gambar
-        </p>
-      );
-    }
-
-    if (inputMethod === 'opencv-cam') {
-      return (
-        <p className="deteksi-main-desc">
-          Klik Start Kamera untuk memulai deteksi real-time (hanya - untuk menjalankan di
-          komputer lokal )
-        </p>
-      );
-    }
-
-    return (
-      <p className="deteksi-main-desc">
-        Unggah gambar berisi bungkus produk minuman, pilih file atau drag &amp; drop,
-        lalu biarkan sistem mendeteksi dan menghitung jumlahnya secara otomatis
-      </p>
-    );
+  const handleFile = (file) => {
+    if (!file || !file.type.startsWith("image/")) return;
+    setSelectedFile(file);
+    setPreviewUrl(URL.createObjectURL(file));
+    setHasilDeteksi(null);
   };
 
-  const renderLeftPanel = () => {
-    if (inputMethod === 'browser-cam') {
-      return (
-        <BrowserCameraPanel
-          selectedModel={activeModelId}
-          confidence={confidence}
-          countingLinePos={countingLinePos}
-          onDetectionComplete={handleDetectionComplete}
-        />
-      );
-    }
-
-    if (inputMethod === 'opencv-cam') {
-      return (
-        <OpenCvCameraPanel
-          selectedModel={activeModelId}
-          confidence={confidence}
-          minBboxArea={minBboxArea}
-          countingLinePos={countingLinePos}
-          onDetectionComplete={handleDetectionComplete}
-        />
-      );
-    }
-
-    return (
-      <UploadModePanel
-        selectedModel={activeModelId}
-        confidence={confidence}
-        minBboxArea={minBboxArea}
-        onDetectionComplete={handleDetectionComplete}
-      />
-    );
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    handleFile(file);
   };
 
-  const activeModelId = selectedModel || YOLO_MODELS[0].id;
-  const activeModelLabel =
-    YOLO_MODELS.find((m) => m.id === selectedModel)?.label || 'Pilih Path Model YOLO';
+  const handleProses = () => {
+    if (metodeInput === "upload" && !selectedFile) return;
+    setIsProcessing(true);
+    setTimeout(() => {
+      setIsProcessing(false);
+      setHasilDeteksi({
+        total: 12,
+        akurasi: "94.8%",
+        rincian: [
+          { kelas: "Kapal Api Special Mix", jumlah: 5 },
+          { kelas: "Good Day Cappuccino", jumlah: 4 },
+          { kelas: "Luwak White Koffie", jumlah: 3 },
+        ],
+      });
+    }, 800);
+  };
+
+  const handleHapus = () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setSelectedFile(null);
+    setPreviewUrl("");
+    setHasilDeteksi(null);
+    stopBrowserCam();
+    setCvRunning(false);
+  };
+
+  const getStatusLabel = () => {
+    if (metodeInput === "browser") return camActive ? "Kamera Aktif (LIVE)" : "Siap Streaming";
+    if (metodeInput === "opencv") return cvRunning ? "OpenCV Terhubung" : "Menunggu Koneksi";
+    return selectedFile ? "Siap Diproses" : "Menunggu Input";
+  };
 
   return (
-    <section
-      id="deteksi"
-      className="deteksi-section"
-      aria-label="Halaman Deteksi Bungkus Sachet"
-    >
-      <div
-        className="deteksi-bg-layer"
-        style={{ backgroundImage: `url(${bgDeteksi})` }}
-        aria-hidden="true"
-      />
-
-      {/* Sidebar Kiri */}
-      <aside className="deteksi-sidebar">
-        <img
-          src={sidebarDeteksi}
-          alt=""
-          className="deteksi-sidebar-bg-img"
-          aria-hidden="true"
-        />
-
-        <div className="deteksi-sidebar-content">
-          <div className="deteksi-brand-box">
-            <h2 className="deteksi-brand-title">Deteksi &amp; Counting</h2>
-            <p className="deteksi-brand-sub">Bungkus Produk Minuman Sachet</p>
+    <div className="sr-app">
+      <main className="sr-main">
+        <header className="sr-topbar">
+          <div className="sr-topbar-left">
+            <span className="dt-badge">SI-RESIK • Modul AI YOLOv8s</span>
           </div>
 
-          <div className="deteksi-sidebar-block">
-            <span className="deteksi-sidebar-heading">Metode Input :</span>
-
+          <div className="sr-topbar-actions">
             <button
               type="button"
-              aria-pressed={inputMethod === 'upload'}
-              className={`deteksi-method-btn ${inputMethod === 'upload' ? 'is-active' : ''}`}
-              onClick={() => setInputMethod('upload')}
+              className="sr-btn-outline"
+              onClick={() => navigate("/dashboard")}
             >
-              <svg className="deteksi-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                <rect x="3" y="4" width="15" height="13" rx="2" />
-                <circle cx="8" cy="9" r="1.3" fill="currentColor" />
-                <path d="M3 15l4.5-4 3.5 3 2.5-2 4.5 4" />
-                <path d="M18 14v6M15 17h6" strokeLinecap="round" />
-              </svg>
-              <span className="deteksi-method-text">Upload gambar / Folder</span>
+              ← Lihat Ringkasan Deteksi
             </button>
-
             <button
               type="button"
-              aria-pressed={inputMethod === 'browser-cam'}
-              className={`deteksi-method-btn ${inputMethod === 'browser-cam' ? 'is-active' : ''}`}
-              onClick={() => setInputMethod('browser-cam')}
+              className="sr-btn-primary"
+              onClick={handleProses}
+              disabled={isProcessing || (metodeInput === "upload" && !selectedFile)}
             >
-              <svg className="deteksi-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                <circle cx="12" cy="10" r="6" />
-                <circle cx="12" cy="10" r="2.2" fill="currentColor" />
-                <path d="M8 19h8M12 16v3" strokeLinecap="round" />
-              </svg>
-              <span className="deteksi-method-text">Browser Camera - Stream Cloud</span>
-            </button>
-
-            <button
-              type="button"
-              aria-pressed={inputMethod === 'opencv-cam'}
-              className={`deteksi-method-btn ${inputMethod === 'opencv-cam' ? 'is-active' : ''}`}
-              onClick={() => setInputMethod('opencv-cam')}
-            >
-              <svg className="deteksi-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                <rect x="3" y="6" width="13" height="12" rx="2" />
-                <path d="M16 10l5-3v10l-5-3v-4z" />
-              </svg>
-              <span className="deteksi-method-text">OpenCV camera - Local machine</span>
+              {isProcessing ? "Memproses..." : "Proses Deteksi"}
             </button>
           </div>
+        </header>
 
-          <div className="deteksi-params-group">
-            <div className="deteksi-param-item">
-              <label htmlFor="confidence-slider" className="deteksi-sidebar-label">
-                Confidence Threshold
-              </label>
+        <section className="sr-page-head">
+          <div>
+            <h2>Deteksi dan Counting Kemasan Sachet</h2>
+            <p>
+              Unggah gambar berisi bungkus produk minuman kemasan sachet atau pilih
+              metode kamera, lalu biarkan sistem mendeteksi dan menghitung otomatis.
+            </p>
+          </div>
+          <span className="sr-date-badge">Kamis, 17 Desember 2026</span>
+        </section>
+
+        <div className="dt-bento-grid">
+          {/* KOLOM 1: Konfigurasi Input */}
+          <section className="sr-card dt-panel-dark">
+            <div className="dt-card-head">
+              <h2>Konfigurasi Input</h2>
+              <p>Metode & ambang batas deteksi</p>
+            </div>
+
+            <div className="dt-group">
+              <span className="dt-label">Metode Input</span>
+              <div className="dt-method-list">
+                <button
+                  type="button"
+                  className={`dt-method-btn ${metodeInput === "upload" ? "active" : ""}`}
+                  onClick={() => setMetodeInput("upload")}
+                >
+                  Upload Gambar / Folder
+                </button>
+                <button
+                  type="button"
+                  className={`dt-method-btn ${metodeInput === "browser" ? "active" : ""}`}
+                  onClick={() => setMetodeInput("browser")}
+                >
+                  Browser Camera - Stream Cloud
+                </button>
+                <button
+                  type="button"
+                  className={`dt-method-btn ${metodeInput === "opencv" ? "active" : ""}`}
+                  onClick={() => setMetodeInput("opencv")}
+                >
+                  OpenCV Camera - Local Machine
+                </button>
+              </div>
+            </div>
+
+            <div className="dt-group">
+              <div className="dt-slider-meta">
+                <span className="dt-label">Confidence Threshold</span>
+                <strong>{confidence.toFixed(2)}</strong>
+              </div>
               <input
-                id="confidence-slider"
                 type="range"
                 min="0.1"
                 max="0.95"
                 step="0.05"
                 value={confidence}
                 onChange={(e) => setConfidence(parseFloat(e.target.value))}
-                className="deteksi-slider"
+                className="dt-range"
               />
-              <span className="deteksi-threshold-value">{confidence.toFixed(2)}</span>
             </div>
 
-            <div className="deteksi-param-item deteksi-area-item">
-              <label htmlFor="min-area-input" className="deteksi-mini-label">
-                Minimum Area bbox
-              </label>
-              <div className="deteksi-stepper-pill">
+            <div className="dt-group">
+              <span className="dt-label">Minimum Area bbox</span>
+              <div className="dt-stepper">
                 <input
-                  id="min-area-input"
                   type="number"
-                  min="0"
+                  value={minArea}
+                  min="100"
                   step="100"
-                  value={minBboxArea}
-                  onChange={(e) => setMinBboxArea(Math.max(0, Number(e.target.value)))}
-                  className="deteksi-stepper-input"
+                  onChange={(e) => setMinArea(Number(e.target.value) || 0)}
                 />
-                <div className="deteksi-stepper-btns">
+                <div className="dt-stepper-btns">
                   <button
                     type="button"
-                    aria-label="Kurangi minimum area bbox"
-                    onClick={() => handleAdjustMinArea(-100)}
+                    onClick={() => setMinArea((v) => Math.max(100, v - 100))}
                   >
-                    &minus;
+                    −
                   </button>
                   <button
                     type="button"
-                    aria-label="Tambah minimum area bbox"
-                    onClick={() => handleAdjustMinArea(100)}
+                    onClick={() => setMinArea((v) => v + 100)}
                   >
                     +
                   </button>
@@ -246,228 +251,378 @@ const DeteksiSection = () => {
               </div>
             </div>
 
-            <label className="deteksi-checkbox-row" htmlFor="ood-guard-checkbox">
-              <input
-                id="ood-guard-checkbox"
-                type="checkbox"
-                checked={oodGuardEnabled}
-                onChange={(e) => setOodGuardEnabled(e.target.checked)}
-                className="deteksi-checkbox-input"
-              />
-              <span className="deteksi-checkbox-box" aria-hidden="true">
-                {oodGuardEnabled && (
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.3">
-                    <path d="M3.5 8.5l3 3 6-6.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-              </span>
-              <span className="deteksi-checkbox-text">Aktifkan OOD Guard</span>
-            </label>
-
-            <div className={`deteksi-param-item ${!oodGuardEnabled ? 'is-muted' : ''}`}>
-              <label htmlFor="ood-slider" className="deteksi-sidebar-label">
-                OOD Threshold
+            <div className="dt-group dt-check-row">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={oodGuard}
+                  onChange={(e) => setOodGuard(e.target.checked)}
+                />
+                <span>Aktifkan OOD Guard</span>
               </label>
-              <input
-                id="ood-slider"
-                type="range"
-                min="0.1"
-                max="0.95"
-                step="0.05"
-                disabled={!oodGuardEnabled}
-                value={oodThreshold}
-                onChange={(e) => setOodThreshold(parseFloat(e.target.value))}
-                className="deteksi-slider"
-              />
-              <span className="deteksi-threshold-value">{oodThreshold.toFixed(2)}</span>
             </div>
 
-            <div className="deteksi-param-item">
-              <label htmlFor="counting-line-slider" className="deteksi-sidebar-label">
-                Posisi Garis Counting (%)
-              </label>
-              <input
-                id="counting-line-slider"
-                type="range"
-                min="0.1"
-                max="0.9"
-                step="0.05"
-                value={countingLinePos}
-                onChange={(e) => setCountingLinePos(parseFloat(e.target.value))}
-                className="deteksi-slider"
-              />
-              <span className="deteksi-threshold-value">{countingLinePos.toFixed(2)}</span>
-            </div>
-          </div>
-
-          <div className="deteksi-history-wrap">
-            <button
-              type="button"
-              className="deteksi-history-btn"
-              onClick={() => setShowHistory((prev) => !prev)}
-            >
-              <svg className="deteksi-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M3 3v5h5M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span>Riwayat Deteksi</span>
-            </button>
-
-            {showHistory && (
-              <div className="deteksi-history-popover">
-                {history.length === 0 ? (
-                  <p className="deteksi-history-empty">Belum ada riwayat pada sesi ini.</p>
-                ) : (
-                  <ul className="deteksi-history-list">
-                    {history.map((item) => (
-                      <li key={item.id}>
-                        <strong>{item.fileName}</strong>
-                        <span> — {item.count} item ({item.confidence.toFixed(2)})</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+            {oodGuard && (
+              <div className="dt-group">
+                <div className="dt-slider-meta">
+                  <span className="dt-label">OOD Threshold</span>
+                  <strong>{oodThreshold.toFixed(2)}</strong>
+                </div>
+                <input
+                  type="range"
+                  min="0.1"
+                  max="0.95"
+                  step="0.05"
+                  value={oodThreshold}
+                  onChange={(e) => setOodThreshold(parseFloat(e.target.value))}
+                  className="dt-range"
+                />
               </div>
             )}
-          </div>
-        </div>
-      </aside>
 
-      {/* Area Konten Utama */}
-      <div className="deteksi-main">
-        <header className="deteksi-topbar">
-          <div className="deteksi-heading-group">
-            <h1 className="deteksi-main-title">
-              Deteksi dan Counting
-              <br />
-              Bungkus Produk Minuman Kemasan Sachet
-            </h1>
-            {renderDescription()}
-          </div>
-
-          <div className="deteksi-right-controls">
-            <div className="deteksi-sample-shelf" aria-hidden="true">
-              <div className="sample-stack-row">
-                <img
-                  src={kopiLuwakImg}
-                  alt=""
-                  className="sample-sachet-side sample-sachet-luwak"
-                />
-                <img
-                  src={goodDayImg}
-                  alt=""
-                  className="sample-sachet-center"
-                />
-                <img
-                  src={kapalApiImg}
-                  alt=""
-                  className="sample-sachet-side sample-sachet-kapal"
-                />
+            <div className="dt-group">
+              <div className="dt-slider-meta">
+                <span className="dt-label">Posisi Garis Counting (%)</span>
+                <strong>{countingLine}%</strong>
               </div>
-              <div className="sample-shelf-bar" />
+              <input
+                type="range"
+                min="10"
+                max="90"
+                step="5"
+                value={countingLine}
+                onChange={(e) => setCountingLine(parseInt(e.target.value, 10))}
+                className="dt-range"
+              />
             </div>
-          </div>
-        </header>
+          </section>
 
-        <div className="deteksi-workspace-grid">
-          <div className="deteksi-left-col">{renderLeftPanel()}</div>
+          {/* KOLOM 2: Area Konten Dinamis (Upload / Browser Cam / OpenCV) */}
+          <section className="sr-card dt-upload-card">
+            <div className="dt-card-head row">
+              <div>
+                <h2>
+                  {metodeInput === "upload" && "Area Upload Gambar"}
+                  {metodeInput === "browser" && "Browser Camera — Stream Cloud"}
+                  {metodeInput === "opencv" && "OpenCV Camera — Local Machine"}
+                </h2>
+                <p>
+                  {metodeInput === "upload" && "Format didukung: JPG, PNG, WEBP"}
+                  {metodeInput === "browser" && "Gunakan kamera perangkat langsung dari browser"}
+                  {metodeInput === "opencv" && "Koneksi ke kamera lokal / RTSP melalui backend OpenCV"}
+                </p>
+              </div>
+              <span className={`dt-status-pill ${camActive || cvRunning ? "live" : ""}`}>
+                {getStatusLabel()}
+              </span>
+            </div>
 
-          <aside className="deteksi-right-col" aria-label="Konfigurasi Model dan Keterangan Kelas">
-            <div className="deteksi-side-panel">
-              <span className="deteksi-panel-label">Path Model YOLO</span>
+            {/* MODE 1: UPLOAD GAMBAR */}
+            {metodeInput === "upload" && (
+              <>
+                <div
+                  className={`dt-dropzone ${isDragging ? "dragging" : ""}`}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setIsDragging(true);
+                  }}
+                  onDragLeave={() => setIsDragging(false)}
+                  onDrop={handleDrop}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={(e) => handleFile(e.target.files?.[0])}
+                  />
 
-              <button
-                type="button"
-                aria-expanded={isModelDropdownOpen}
-                onClick={() => setIsModelDropdownOpen((prev) => !prev)}
-                className={`deteksi-dropdown-trigger ${isModelDropdownOpen ? 'is-open' : ''}`}
-              >
-                <span>{activeModelLabel}</span>
-                <svg className="deteksi-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </button>
+                  {previewUrl ? (
+                    <div className="dt-preview-wrap">
+                      <img src={previewUrl} alt="Preview gambar sachet" />
+                      <span className="dt-file-name">{selectedFile?.name}</span>
+                    </div>
+                  ) : (
+                    <div className="dt-drop-empty">
+                      <div className="dt-drop-icon">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                          <rect x="3" y="3" width="18" height="18" rx="3" />
+                          <circle cx="8.5" cy="8.5" r="1.5" />
+                          <path d="M21 15l-5-5L5 21" />
+                        </svg>
+                      </div>
+                      <h3>Seret dan lepas gambar di sini</h3>
+                      <p>atau klik untuk memilih file dari perangkat Anda</p>
+                      <span className="dt-pick-btn">Pilih File</span>
+                    </div>
+                  )}
+                </div>
 
-              {isModelDropdownOpen && (
-                <div className="deteksi-dropdown-menu" role="listbox" aria-label="Daftar Path Model YOLO">
+                <div className="dt-upload-actions">
                   <button
                     type="button"
-                    className={`deteksi-dropdown-option ${selectedModel === '' ? 'is-active' : ''}`}
-                    onClick={() => {
-                      setSelectedModel('');
-                      setIsModelDropdownOpen(false);
-                    }}
+                    className="sr-btn-primary"
+                    onClick={handleProses}
+                    disabled={isProcessing || !selectedFile}
                   >
-                    Default / Otomatis
+                    {isProcessing ? "Memproses..." : "Proses Deteksi"}
                   </button>
-                  {YOLO_MODELS.map((m) => (
+                  <button
+                    type="button"
+                    className="sr-btn-outline"
+                    onClick={handleHapus}
+                    disabled={!selectedFile && !hasilDeteksi}
+                  >
+                    Hapus Hasil
+                  </button>
+                  <button
+                    type="button"
+                    className="dt-btn-ghost"
+                    onClick={() => navigate("/dashboard")}
+                  >
+                    Riwayat Deteksi →
+                  </button>
+                </div>
+              </>
+            )}
+
+            {/* MODE 2: BROWSER CAMERA - STREAM CLOUD */}
+            {metodeInput === "browser" && (
+              <>
+                <div className="dt-camera-stage">
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    playsInline
+                    muted
+                    className={`dt-camera-video ${camActive ? "show" : ""}`}
+                  />
+
+                  {/* Garis Counting Line Dinamis */}
+                  <div
+                    className="dt-counting-line"
+                    style={{ top: `${countingLine}%` }}
+                  >
+                    <span>Garis Counting ({countingLine}%)</span>
+                  </div>
+
+                  {!camActive && (
+                    <div className="dt-camera-placeholder">
+                      <div className="dt-drop-icon dark">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                          <path d="M23 7l-7 5 7 5V7z" />
+                          <rect x="1" y="5" width="15" height="14" rx="2" />
+                        </svg>
+                      </div>
+                      <h3>Kamera Browser Belum Aktif</h3>
+                      <p>Klik tombol di bawah untuk mengizinkan akses webcam dan memulai streaming.</p>
+                      {camError && <p className="dt-cam-error">{camError}</p>}
+                    </div>
+                  )}
+
+                  {camActive && (
+                    <div className="dt-live-badge">
+                      <i /> LIVE • WebRTC Stream
+                    </div>
+                  )}
+                </div>
+
+                <div className="dt-upload-actions">
+                  {!camActive ? (
                     <button
-                      key={m.id}
                       type="button"
-                      className={`deteksi-dropdown-option ${selectedModel === m.id ? 'is-active' : ''}`}
-                      onClick={() => {
-                        setSelectedModel(m.id);
-                        setIsModelDropdownOpen(false);
-                      }}
+                      className="sr-btn-primary"
+                      onClick={startBrowserCam}
                     >
-                      {m.label}
+                      ▶ Mulai Kamera Browser
                     </button>
-                  ))}
+                  ) : (
+                    <button
+                      type="button"
+                      className="dt-btn-danger"
+                      onClick={stopBrowserCam}
+                    >
+                      ■ Hentikan Kamera
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="sr-btn-outline"
+                    onClick={handleProses}
+                    disabled={!camActive || isProcessing}
+                  >
+                    {isProcessing ? "Menganalisis..." : "Capture & Hitung"}
+                  </button>
+                  <button
+                    type="button"
+                    className="dt-btn-ghost"
+                    onClick={() => navigate("/dashboard")}
+                  >
+                    Riwayat Deteksi →
+                  </button>
                 </div>
-              )}
-            </div>
+              </>
+            )}
 
-            <div className="deteksi-side-panel">
-              <span className="deteksi-panel-label">Kelas yang dikenali Model</span>
+            {/* MODE 3: OPENCV CAMERA - LOCAL MACHINE */}
+            {metodeInput === "opencv" && (
+              <>
+                <div className="dt-cv-config">
+                  <label htmlFor="cv-source">Source Kamera / Stream URL</label>
+                  <div className="dt-cv-input-row">
+                    <input
+                      id="cv-source"
+                      type="text"
+                      value={cvSource}
+                      onChange={(e) => setCvSource(e.target.value)}
+                      placeholder="Contoh: 0 (Webcam) atau rtsp://ip:port/stream"
+                    />
+                    <button
+                      type="button"
+                      className={cvRunning ? "dt-btn-danger" : "sr-btn-primary"}
+                      onClick={() => setCvRunning((v) => !v)}
+                    >
+                      {cvRunning ? "Putuskan" : "Hubungkan"}
+                    </button>
+                  </div>
+                </div>
 
-              <button
-                type="button"
-                aria-expanded={isClassDropdownOpen}
-                onClick={() => setIsClassDropdownOpen((prev) => !prev)}
-                className={`deteksi-dropdown-trigger ${isClassDropdownOpen ? 'is-open' : ''}`}
+                <div className="dt-camera-stage cv">
+                  <div
+                    className="dt-counting-line"
+                    style={{ top: `${countingLine}%` }}
+                  >
+                    <span>Garis Counting ({countingLine}%)</span>
+                  </div>
+
+                  <div className="dt-camera-placeholder">
+                    <div className="dt-drop-icon dark">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <line x1="8" y1="21" x2="16" y2="21" />
+                        <line x1="12" y1="17" x2="12" y2="21" />
+                      </svg>
+                    </div>
+                    <h3>
+                      {cvRunning
+                        ? `Terhubung ke OpenCV Source: ${cvSource}`
+                        : "Siap Menghubungkan ke OpenCV Lokal"}
+                    </h3>
+                    <p>
+                      {cvRunning
+                        ? "Menunggu frame video dari backend Python OpenCV (FastAPI / Flask)."
+                        : "Masukkan index kamera (0) atau URL RTSP, lalu klik Hubungkan."}
+                    </p>
+                  </div>
+
+                  <div className="dt-cv-meta-bar">
+                    <span>Source: <strong>{cvSource || "—"}</strong></span>
+                    <span>FPS: <strong>{cvRunning ? "30 fps" : "0 fps"}</strong></span>
+                    <span>Resolusi: <strong>{cvRunning ? "1280×720" : "—"}</strong></span>
+                  </div>
+                </div>
+
+                <div className="dt-upload-actions">
+                  <button
+                    type="button"
+                    className="sr-btn-outline"
+                    onClick={handleProses}
+                    disabled={!cvRunning || isProcessing}
+                  >
+                    {isProcessing ? "Menghitung..." : "Mulai Counting Sesi"}
+                  </button>
+                  <button
+                    type="button"
+                    className="dt-btn-ghost"
+                    onClick={() => navigate("/dashboard")}
+                  >
+                    Riwayat Deteksi →
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+
+          {/* KOLOM 3: Model YOLO, 8 Kelas & Ringkasan Hasil */}
+          <aside className="dt-side-stack">
+            <section className="sr-card">
+              <div className="dt-card-head">
+                <h2>Path Model YOLO</h2>
+                <p>Pilih bobot model inferensi</p>
+              </div>
+              <select
+                className="dt-select"
+                value={modelPath}
+                onChange={(e) => setModelPath(e.target.value)}
               >
-                <span>Lihat Keterangan Produk ({RECOGNIZED_CLASSES.length} Kelas)</span>
-                <svg className="deteksi-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M7 10l5 5 5-5z" />
-                </svg>
-              </button>
+                {MODEL_OPTIONS.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </section>
 
-              {isClassDropdownOpen && (
-                <div className="deteksi-dropdown-note-box">
-                  <p className="deteksi-panel-desc">
-                    Produk minuman kemasan sachet yang dikenali pada sistem ini meliputi:
-                  </p>
-                  <ul className="deteksi-class-info-list">
-                    {RECOGNIZED_CLASSES.map((cls) => (
-                      <li key={cls} className="deteksi-class-info-item">
-                        {cls}
-                      </li>
-                    ))}
-                  </ul>
+            <section className="sr-card">
+              <div className="dt-card-head row">
+                <div>
+                  <h2>Kelas Dikenali Model</h2>
+                  <p>8 kategori kemasan sachet</p>
                 </div>
+                <button
+                  type="button"
+                  className="dt-toggle-chip"
+                  onClick={() => setShowKelas((s) => !s)}
+                >
+                  {showKelas ? "Tutup" : "Lihat (8)"}
+                </button>
+              </div>
+              {showKelas && (
+                <ul className="dt-class-list">
+                  {DAFTAR_KELAS.map((k, idx) => (
+                    <li key={k}>
+                      <span className="dt-class-idx">{idx + 1}</span>
+                      {k}
+                    </li>
+                  ))}
+                </ul>
               )}
-            </div>
+            </section>
+
+            <section className="sr-card dt-result-card">
+              <div className="dt-card-head row">
+                <h2>Ringkasan Hasil</h2>
+                {hasilDeteksi && (
+                  <span className="dt-acc-pill">{hasilDeteksi.akurasi}</span>
+                )}
+              </div>
+
+              {hasilDeteksi ? (
+                <div className="dt-result-body">
+                  <div className="dt-result-total">
+                    <strong>{hasilDeteksi.total}</strong>
+                    <span>Sachet Terdeteksi</span>
+                  </div>
+                  <div className="dt-result-items">
+                    {hasilDeteksi.rincian.map((item) => (
+                      <div className="dt-result-row" key={item.kelas}>
+                        <span>{item.kelas}</span>
+                        <strong>{item.jumlah} pcs</strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <p className="dt-result-empty">
+                  Belum ada hasil. Unggah gambar atau aktifkan kamera lalu klik{" "}
+                  <strong>Proses Deteksi</strong> untuk melihat jumlah sachet.
+                </p>
+              )}
+            </section>
           </aside>
         </div>
-
-        {result && (
-          <div className="deteksi-result-card">
-            <h2 className="deteksi-result-title">
-              Hasil Perhitungan (Mock Preview — Model: {result.modelId})
-            </h2>
-            <ul className="deteksi-result-list">
-              {result.items.map((item, index) => (
-                <li key={item.id}>
-                  <span>#{index + 1} {item.label}</span>
-                  <strong>{(item.confidence * 100).toFixed(1)}%</strong>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    </section>
+      </main>
+    </div>
   );
-};
-
-export default DeteksiSection;
+}
