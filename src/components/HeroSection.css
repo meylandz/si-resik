@@ -392,3 +392,25 @@
     height: 96px;
   }
 }
+
+/* Fix kontras teks di kartu Featured Project (hijau tua) */
+.featured-project-card,
+.sr-featured-card,
+[class*="featured"] {
+  color: #faf7f0 !important;
+}
+
+.featured-project-card h3,
+.featured-project-card h4,
+.featured-project-card p,
+.featured-project-card span,
+.sr-featured-card h3,
+.sr-featured-card h4,
+.sr-featured-card p,
+.sr-featured-card span,
+[class*="featured"] h3,
+[class*="featured"] h4,
+[class*="featured"] p,
+[class*="featured"] .meta-label {
+  color: #faf7f0 !important;
+}

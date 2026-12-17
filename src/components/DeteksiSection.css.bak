@@ -1,0 +1,738 @@
+﻿.deteksi-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 288px 1fr;
+  background-color: #f3ebd4;
+  color: #252816;
+  font-family: 'Lora', serif;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+.deteksi-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.82;
+  filter: brightness(1.08) contrast(0.96) saturate(0.92);
+}
+
+/* =========================================================
+   SIDEBAR KIRI
+   ========================================================= */
+.deteksi-sidebar {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  background-color: #6b7e37;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #fffdf5;
+  box-shadow: 3px 0 14px rgba(32, 26, 8, 0.16);
+}
+
+.deteksi-sidebar-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deteksi-sidebar-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 126px 28px 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.deteksi-brand-box {
+  text-align: center;
+  padding-left: 16px;
+}
+
+.deteksi-brand-title {
+  margin: 0 0 5px;
+  font-family: 'Lora', serif;
+  font-size: 1.26rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #fffdf5;
+  text-shadow: 0 1px 4px rgba(24, 30, 8, 0.4);
+}
+
+.deteksi-brand-sub {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #eef1dc;
+  opacity: 0.95;
+}
+
+.deteksi-sidebar-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deteksi-sidebar-heading {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #fffdf5;
+  text-align: center;
+  margin-bottom: 3px;
+  text-shadow: 0 1px 4px rgba(24, 30, 8, 0.4);
+}
+
+.deteksi-method-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 253, 236, 0.72);
+  background: rgba(245, 245, 226, 0.28);
+  color: #fffdf5;
+  font-family: 'Lora', serif;
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.deteksi-method-text {
+  flex: 1;
+}
+
+.deteksi-method-btn.is-active {
+  background: linear-gradient(180deg, #faf3d6 0%, #ece0b4 100%);
+  color: #2b3512;
+  border-color: #ffffff;
+  border-left: 4px solid #49591d;
+  font-weight: 700;
+  box-shadow:
+    0 4px 12px rgba(22, 28, 7, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.deteksi-method-btn.is-active .deteksi-svg-icon {
+  color: #2b3512;
+}
+
+.deteksi-method-btn:hover:not(:disabled):not(.is-active),
+.deteksi-method-btn:focus-visible:not(:disabled):not(.is-active) {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #5a6b26 0%, #3f4d17 100%);
+  color: #fffdf5;
+  border-color: #f0dc9a;
+  box-shadow: 0 4px 10px rgba(22, 28, 7, 0.35);
+}
+
+.deteksi-method-btn:hover:not(:disabled):not(.is-active) .deteksi-svg-icon,
+.deteksi-method-btn:focus-visible:not(:disabled):not(.is-active) .deteksi-svg-icon {
+  color: #fffdf5;
+}
+
+.deteksi-method-btn.is-disabled,
+.deteksi-method-btn:disabled {
+  background: rgba(245, 245, 226, 0.22);
+  border-color: rgba(255, 253, 236, 0.48);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.deteksi-svg-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #fffdf5;
+}
+
+.deteksi-params-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.deteksi-param-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.deteksi-param-item.is-muted {
+  opacity: 0.55;
+}
+
+.deteksi-sidebar-label {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #fffdf5;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(24, 30, 8, 0.35);
+}
+
+.deteksi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 84%;
+  height: 4px;
+  background: rgba(255, 253, 238, 0.85);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  margin: 4px 0 2px;
+}
+
+.deteksi-slider:disabled {
+  cursor: not-allowed;
+}
+
+.deteksi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+.deteksi-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+.deteksi-threshold-value {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #fffdf5;
+}
+
+.deteksi-area-item {
+  align-items: stretch;
+  padding: 0 10px;
+  gap: 5px;
+}
+
+.deteksi-mini-label {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #f4f5e4;
+  text-align: left;
+  padding-left: 8px;
+}
+
+.deteksi-stepper-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 253, 236, 0.78);
+  background: rgba(245, 245, 226, 0.36);
+}
+
+.deteksi-stepper-input {
+  width: 90px;
+  border: none;
+  background: transparent;
+  color: #fffdf5;
+  font-family: 'Lora', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  outline: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.deteksi-stepper-input::-webkit-outer-spin-button,
+.deteksi-stepper-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.deteksi-stepper-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.deteksi-stepper-btns button {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #fffdf5;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.deteksi-stepper-btns button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.deteksi-checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 3px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.deteksi-checkbox-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.deteksi-checkbox-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid #fffdf5;
+  background: rgba(255, 253, 238, 0.25);
+  color: #fffdf5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.deteksi-checkbox-box svg {
+  width: 13px;
+  height: 13px;
+}
+
+.deteksi-checkbox-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fffdf5;
+}
+
+.deteksi-history-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.deteksi-history-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 253, 236, 0.78);
+  background: rgba(245, 245, 226, 0.34);
+  color: #fffdf5;
+  font-family: 'Lora', serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.deteksi-history-btn:hover {
+  background: rgba(245, 245, 226, 0.48);
+  transform: translateY(-1px);
+}
+
+.deteksi-history-popover {
+  margin-top: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fbf7e6;
+  color: #2b2613;
+  border: 1.5px solid #8a733b;
+  font-size: 0.76rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.deteksi-history-empty {
+  margin: 0;
+  color: #5a5132;
+}
+
+.deteksi-history-list {
+  margin: 0;
+  padding-left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* =========================================================
+   AREA KONTEN UTAMA
+   ========================================================= */
+.deteksi-main {
+  position: relative;
+  z-index: 1;
+  padding: 24px clamp(18px, 2.4vw, 32px) 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.deteksi-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+}
+
+.deteksi-heading-group {
+  border-left: 5px solid #6b7d36;
+  padding: 4px 0 4px 16px;
+  margin-top: 4px;
+  max-width: 740px;
+}
+
+.deteksi-main-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.26;
+  color: #2e3518;
+}
+
+.deteksi-main-desc {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.52;
+  color: #252816;
+}
+
+.deteksi-main-desc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+  background: rgba(107, 126, 55, 0.14);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.deteksi-right-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.deteksi-sample-shelf {
+  position: relative;
+  width: 320px;
+  height: 130px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.sample-stack-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+
+.sample-sachet-side {
+  position: relative;
+  z-index: 1;
+  height: 96px;
+  width: auto;
+  object-fit: contain;
+  transform: translateY(-6px);
+  filter: drop-shadow(0 4px 7px rgba(24, 20, 8, 0.24));
+  user-select: none;
+}
+
+.sample-sachet-luwak {
+  margin-right: -18px;
+}
+
+.sample-sachet-kapal {
+  margin-left: -18px;
+}
+
+.sample-sachet-center {
+  position: relative;
+  z-index: 3;
+  height: 122px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 12px rgba(24, 20, 8, 0.34));
+  user-select: none;
+}
+
+.sample-shelf-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c29846 0%, #e0be72 50%, #c29846 100%);
+  box-shadow: 0 2px 4px rgba(40, 28, 6, 0.18);
+}
+
+/* =========================================================
+   GRID 2 KOLOM
+   ========================================================= */
+.deteksi-workspace-grid {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(290px, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.deteksi-left-col {
+  min-width: 0;
+}
+
+/* =========================================================
+   KOLOM KANAN: FRAME PUTIH MEMANJANG SAAT DROPDOWN DIBUKA
+   ========================================================= */
+.deteksi-right-col {
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.deteksi-side-panel {
+  background: rgba(255, 252, 240, 0.86);
+  border: 1.5px solid rgba(118, 134, 62, 0.45);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(36, 44, 14, 0.08);
+  transition: all 0.2s ease;
+}
+
+.deteksi-panel-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2e3518;
+}
+
+.deteksi-dropdown-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: none;
+  background-color: #9ba95e;
+  color: #fffdf5;
+  font-family: 'Lora', serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(40, 46, 16, 0.14);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.deteksi-dropdown-trigger:hover {
+  background-color: #8c9b50;
+}
+
+.deteksi-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.deteksi-dropdown-trigger.is-open .deteksi-chevron {
+  transform: rotate(180deg);
+}
+
+.deteksi-dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.deteksi-dropdown-option {
+  width: 100%;
+  text-align: left;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(107, 126, 55, 0.28);
+  background: rgba(255, 253, 245, 0.85);
+  color: #2b3116;
+  font-family: 'Lora', serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.deteksi-dropdown-option:hover {
+  background: rgba(155, 169, 94, 0.24);
+}
+
+.deteksi-dropdown-option.is-active {
+  background: #6b7e37;
+  color: #fffdf5;
+  border-color: #556629;
+  font-weight: 600;
+}
+
+.deteksi-dropdown-note-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 253, 245, 0.78);
+  border: 1px solid rgba(107, 126, 55, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deteksi-panel-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #464c28;
+}
+
+.deteksi-class-info-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.deteksi-class-info-item {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #262b12;
+}
+
+.deteksi-result-card {
+  width: 100%;
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 252, 240, 0.92);
+  border: 1.5px solid #9d8754;
+}
+
+.deteksi-result-title {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #2b2e1b;
+}
+
+.deteksi-result-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.86rem;
+}
+
+.deteksi-result-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(143, 163, 84, 0.14);
+}
+
+@media (max-width: 1120px) {
+  .deteksi-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .deteksi-right-col {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .deteksi-section {
+    grid-template-columns: 1fr;
+  }
+
+  .deteksi-sidebar-content {
+    padding: 44px 24px 44px;
+    justify-content: flex-start;
+  }
+
+  .deteksi-brand-box {
+    padding-left: 0;
+  }
+
+  .deteksi-topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .deteksi-right-controls {
+    align-items: flex-start;
+  }
+}
+
+/* === SINKRONISASI TEMA TERANG SI-RESIK (TAHAP 5) === */
+.deteksi-section,
+.deteksi-wrapper {
+  background: var(--sr-surface, #FAF7F0) !important;
+  padding-top: 36px !important;
+  padding-bottom: 48px !important;
+  font-family: 'Inter', sans-serif;
+  color: var(--sr-ink, #2C1A0E);
+}
