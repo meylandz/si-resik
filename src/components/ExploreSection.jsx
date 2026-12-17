@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ExploreSection.css';
 
@@ -245,7 +245,9 @@ const ExploreSection = ({ onSelectDetail }) => {
         {/* Kontrol Navigasi Bawah */}
         <div className="sr-explore-footer">
           <Link to="/deteksi" className="sr-quick-ai-btn">
-            <span aria-hidden="true">✦</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+            </svg>
             <span>AI Deteksi</span>
           </Link>
 

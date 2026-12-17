@@ -1,0 +1,73 @@
+﻿.sr-cam-box-anchor {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 360px !important;
+}
+
+.sr-cam-box-anchor video {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 360px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.sr-inside-cam-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(13, 29, 20, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.16s ease, transform 0.15s ease, border-color 0.16s ease;
+}
+
+.sr-inside-cam-toggle:hover {
+  background: rgba(31, 71, 46, 0.92);
+  border-color: rgba(163, 235, 148, 0.65);
+  transform: scale(1.06);
+}
+
+.sr-cam-stage-expanded,
+.sr-cam-stage-expanded:fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 0 64px !important;
+  border-radius: 0 !important;
+  background: #0d1d14 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.sr-cam-stage-expanded .sr-cam-box-anchor {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+.sr-cam-stage-expanded video {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+}

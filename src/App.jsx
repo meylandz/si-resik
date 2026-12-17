@@ -7,8 +7,16 @@ import QuoteBannerSection from './components/QuoteBannerSection';
 import FooterSection from './components/FooterSection';
 import DetailModal from './components/DetailModal';
 import DeteksiSection from './components/DeteksiSection';
+import CameraResizeOverlay from './components/CameraResizeOverlay';
+import RingkasanDetailModal from './components/RingkasanDetailModal';
 import ProfilPage from './pages/ProfilPage';
-import DashboardPage from './pages/DashboardPage';
+import {
+  DashboardLayout,
+  DashboardRingkasanPage,
+  DashboardGrafikPage,
+  DashboardDistribusiPage,
+  DashboardLogPage,
+} from './pages/DashboardPages';
 import './App.css';
 
 const HomePage = ({ onSelectDetail }) => (
@@ -19,24 +27,13 @@ const HomePage = ({ onSelectDetail }) => (
   </>
 );
 
-function AppLayout() {
+const AppContent = () => {
   const [activeDetail, setActiveDetail] = useState(null);
   const location = useLocation();
-  const isCleanLayout =
+
+  const hideFooter =
     location.pathname.startsWith('/dashboard') ||
     location.pathname.startsWith('/deteksi');
-
-  if (isCleanLayout) {
-    return (
-      <div className="sr-clean-shell">
-        <GlobalNavbar />
-        <Routes>
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/deteksi" element={<DeteksiSection />} />
-        </Routes>
-      </div>
-    );
-  }
 
   return (
     <div className="app-wrapper">
@@ -45,22 +42,31 @@ function AppLayout() {
         <div className="main-card-body">
           <Routes>
             <Route path="/" element={<HomePage onSelectDetail={setActiveDetail} />} />
+            <Route path="/deteksi" element={<><DeteksiSection /><CameraResizeOverlay /><RingkasanDetailModal /></>} />
             <Route path="/profil" element={<ProfilPage />} />
+            <Route path="/dashboard" element={<DashboardLayout />}>
+              <Route index element={<DashboardRingkasanPage />} />
+              <Route path="grafik" element={<DashboardGrafikPage />} />
+              <Route path="distribusi" element={<DashboardDistribusiPage />} />
+              <Route path="log" element={<DashboardLogPage />} />
+            </Route>
           </Routes>
         </div>
-        <FooterSection onOpenDetail={setActiveDetail} />
+        {!hideFooter && <FooterSection onOpenDetail={setActiveDetail} />}
         <DetailModal detailId={activeDetail} onClose={() => setActiveDetail(null)} />
       </div>
     </div>
   );
-}
+};
 
 function App() {
   return (
     <BrowserRouter>
-      <AppLayout />
+      <AppContent />
     </BrowserRouter>
   );
 }
 
 export default App;
+
+
