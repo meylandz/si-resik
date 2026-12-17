@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HeroSection.css';
 import bgSplash from '../assets/bg-splash-siresik.jpeg';
@@ -82,7 +82,7 @@ const HeroSection = () => {
               className="sr-splash-btn-primary"
             >
               <span>Jelajahi Info</span>
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true">&rarr;</span>
             </a>
 
             <a
@@ -90,7 +90,11 @@ const HeroSection = () => {
               onClick={handleScrollExplore}
               className="sr-splash-btn-secondary"
             >
-              <span className="sr-splash-play" aria-hidden="true">▶</span>
+              <span className="sr-splash-play" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </span>
               <span>Cara Kerja</span>
             </a>
           </div>
@@ -148,17 +152,31 @@ const HeroSection = () => {
 
           <div className="sr-glass-card sr-card-metrics">
             <div className="sr-metric-item">
-              <span className="sr-metric-icon" aria-hidden="true">◈</span>
+              <span className="sr-metric-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </span>
               <strong>YOLOv8</strong>
               <span>Deteksi Sachet</span>
             </div>
             <div className="sr-metric-item">
-              <span className="sr-metric-icon" aria-hidden="true">❖</span>
+              <span className="sr-metric-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
               <strong>TPS3R</strong>
               <span>Sidoarjo</span>
             </div>
             <div className="sr-metric-item">
-              <span className="sr-metric-icon" aria-hidden="true">◎</span>
+              <span className="sr-metric-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </span>
               <strong>Real-Time</strong>
               <span>Counting</span>
             </div>
@@ -171,7 +189,12 @@ const HeroSection = () => {
                 <br />
                 Residu
               </h3>
-              <span className="sr-dark-cta-arrow" aria-hidden="true">↗</span>
+              <span className="sr-dark-cta-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
             </div>
             <p>Deteksi &amp; counting residu kemasan sekarang</p>
           </Link>
