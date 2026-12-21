@@ -180,6 +180,8 @@ export default function DeteksiSection() {
   const [liveAnnotatedUrl, setLiveAnnotatedUrl] = useState("");
   const [liveFps, setLiveFps] = useState(0);
   const [lastDiag, setLastDiag] = useState(null);
+  const [isCapturing, setIsCapturing] = useState(false);
+  const [capturedUrl, setCapturedUrl] = useState("");
 
   // State OpenCV Local
   const [cvSource, setCvSource] = useState("0");
@@ -333,6 +335,66 @@ export default function DeteksiSection() {
     setSelectedDeviceId(newId);
     if (camActive) {
       await startBrowserCam(newId);
+    }
+  };
+
+  const handleCaptureAndDetect = async () => {
+    if (!videoRef.current || videoRef.current.readyState < 2) {
+      setCamError("Kamera belum siap untuk mengambil gambar.");
+      return;
+    }
+    setIsCapturing(true);
+    setApiError("");
+    setCamError("");
+    try {
+      const video = videoRef.current;
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth || 640;
+      canvas.height = video.videoHeight || 480;
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.9));
+      if (!blob) throw new Error("Gagal menangkap frame kamera.");
+      const data = await requestDetect(blob, `capture_${Date.now()}.jpg`, false);
+      if (data.image_annotated) setCapturedUrl(data.image_annotated);
+      const countsObj = data.summary?.counts || {};
+      const producerObj = data.summary?.producer_totals || {};
+      const totalKnown = data.summary?.total_known || 0;
+      const unknownCount = data.summary?.unknown_count || 0;
+      const totalAll = totalKnown + unknownCount;
+      setUnknownLogs(data.unknowns || []);
+      setHasilDeteksi({
+        total: totalKnown,
+        unknown: unknownCount,
+        unknownLogCount: (data.unknowns || []).length,
+        bobotKg: data.summary?.total_weight_kg ?? 0,
+        fps: data.fps ?? 0,
+        rasioUnknown: (totalAll ? (unknownCount / totalAll) * 100 : 0).toFixed(1),
+        rincian: Object.entries(countsObj).map(([kelas, jumlah]) => ({
+          kelas: kelas.replace(/_/g, " "),
+          jumlah,
+          gram: jumlah * 2,
+        })),
+        produsen: Object.entries(producerObj).map(([pt, jumlah]) => ({
+          pt,
+          jumlah,
+          kg: ((jumlah * 2) / 1000).toFixed(3),
+        })),
+        accuracy: null,
+      });
+      simpanKeRiwayat(
+        {
+          total_known: totalKnown,
+          unknown_count: unknownCount,
+          total_weight_kg: data.summary?.total_weight_kg ?? 0,
+          counts: countsObj,
+          producer_totals: producerObj,
+        },
+        "Capture Kamera"
+      );
+    } catch (err) {
+      setApiError(`Gagal capture & deteksi: ${err.message}`);
+    } finally {
+      setIsCapturing(false);
     }
   };
 
@@ -1176,9 +1238,14 @@ export default function DeteksiSection() {
                         START
                       </button>
                     ) : (
-                      <button type="button" className="dt-btn-danger" onClick={stopBrowserCam}>
+                      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                        <button type="button" className="sr-btn-primary" onClick={handleCaptureAndDetect} disabled={isCapturing}>
+                          {isCapturing ? "Mendeteksi..." : "Capture & Deteksi"}
+                        </button>
+                        <button type="button" className="dt-btn-danger" onClick={stopBrowserCam}>
                         ■ STOP
                       </button>
+                      </div>
                     )}
                     <button type="button" className="sr-btn-outline" onClick={handleResetCounter}>
                       Reset Counter
@@ -1205,6 +1272,15 @@ export default function DeteksiSection() {
               </>
             )}
 
+            {capturedUrl && (
+                  <div style={{ marginTop: "12px", border: "1px solid #d1d5db", borderRadius: "12px", padding: "10px", background: "#f9fafb" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                      <strong style={{ fontSize: "0.85rem" }}>Hasil Capture Terdeteksi</strong>
+                      <button type="button" className="dt-toggle-chip" onClick={() => setCapturedUrl("")}>Tutup</button>
+                    </div>
+                    <img src={capturedUrl} alt="Hasil capture deteksi sachet" style={{ width: "100%", borderRadius: "8px", display: "block" }} />
+                  </div>
+                )}
             {metodeInput === "opencv" && (
               <>
                 <div className="dt-cv-config">
