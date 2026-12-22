@@ -2,26 +2,77 @@
 import { Link } from 'react-router-dom';
 import './HeroSection.css';
 import bgSplash from '../assets/bg-splash-siresik.jpeg';
+import logoSidoarjo from '../assets/logo-kabupaten-sidoarjo.png';
+import tps3rMekarsari from '../assets/tps3r-mekarsari.jpg';
+
+// Ilustrasi sachet generik (tanpa merek asli)
+const SachetArt = () => (
+  <svg
+    viewBox="0 0 160 120"
+    width="100%"
+    height="100%"
+    role="img"
+    aria-label="Ilustrasi sachet"
+  >
+    {/* bingkai deteksi di sekeliling sachet */}
+    <path
+      d="M38 18V5h13M109 5h13v13M122 90v13h-13M51 103H38V90"
+      fill="none"
+      stroke="#8ef07b"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* badan sachet dengan tepi press bergerigi */}
+    <path
+      d="M52 12l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4V96l-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4Z"
+      fill="#e9dfc4"
+    />
+    <path d="M52 25h56M52 83h56" stroke="#b9a67a" strokeWidth="1.5" strokeDasharray="3 3" />
+    <rect x="52" y="38" width="56" height="32" fill="#8a5624" />
+    <text
+      x="80"
+      y="58.5"
+      textAnchor="middle"
+      fontFamily="Inter, sans-serif"
+      fontSize="12"
+      fontWeight="800"
+      fill="#faf7f0"
+    >
+      SACHET
+    </text>
+  </svg>
+);
 
 const FEATURED_SLIDES = [
   {
+    id: 'ai',
     num: '01/03',
     title: 'EPR-Lens AI',
     desc: 'Deteksi sachet & counting kemasan real-time',
-    badge: 'YOLOv8'
+    badge: 'YOLOv8',
+    fit: 'cover',
   },
   {
+    id: 'dlhk',
     num: '02/03',
     title: 'DLHK Sidoarjo',
     desc: 'Visi, misi, dan transparansi audit lingkungan',
-    badge: 'Instansi'
+    badge: 'Instansi',
+    image: logoSidoarjo,
+    fallbackImage: logoSidoarjo,
+    fit: 'logo',
   },
   {
+    id: 'tps3r',
     num: '03/03',
     title: 'TPS3R Mekarsari',
     desc: 'Pemantauan aliran residu kemasan terpadu',
-    badge: 'TPS3R'
-  }
+    badge: 'TPS3R',
+    image: tps3rMekarsari,
+    fallbackImage: tps3rMekarsari,
+    fit: 'cover',
+  },
 ];
 
 const HeroSection = () => {
@@ -45,6 +96,12 @@ const HeroSection = () => {
     target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const handleImgError = (e) => {
+    if (current.fallbackImage && e.currentTarget.src !== current.fallbackImage) {
+      e.currentTarget.src = current.fallbackImage;
+    }
+  };
+
   return (
     <section
       id="beranda"
@@ -54,11 +111,8 @@ const HeroSection = () => {
       <div className="sr-splash-scrim" aria-hidden="true" />
 
       <div className="sr-splash-inner">
-        {/* Bagian Tengah-Kiri: Tipografi Hero */}
         <div className="sr-splash-hero">
-          <span className="sr-splash-eyebrow">
-            EPR Lens - Budaya Jawa
-          </span>
+          <span className="sr-splash-eyebrow">EPR Lens - Budaya Jawa</span>
 
           <h1 className="sr-splash-title">
             <span className="sr-title-dark">SI-RESIK</span>
@@ -100,7 +154,6 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* Bagian Bawah: 3 Kartu Kaca Buram Melayang */}
         <div className="sr-splash-cards">
           <div className="sr-glass-card sr-card-featured">
             <div className="sr-card-featured-top">
@@ -109,9 +162,23 @@ const HeroSection = () => {
             </div>
 
             <div className="sr-card-featured-body">
-              <div className="sr-featured-thumb" aria-hidden="true">
-                <span className="sr-thumb-box tb-1" />
-                <span className="sr-thumb-box tb-2" />
+              <div
+                className={`sr-featured-thumb is-${current.fit} ${current.id === 'ai' ? 'is-ai' : ''}`}
+                aria-hidden="true"
+              >
+                {current.id === 'ai' ? (
+                  <>
+                    <SachetArt />
+                    <span className="sr-thumb-scanline" />
+                  </>
+                ) : (
+                  <img
+                    src={current.image}
+                    alt={current.title}
+                    className="sr-thumb-img"
+                    onError={handleImgError}
+                  />
+                )}
                 <span className="sr-thumb-pill">{current.badge}</span>
               </div>
 
@@ -121,9 +188,9 @@ const HeroSection = () => {
 
                 <div className="sr-featured-controls">
                   <div className="sr-dots">
-                    {FEATURED_SLIDES.map((_, i) => (
+                    {FEATURED_SLIDES.map((slide, i) => (
                       <span
-                        key={i}
+                        key={slide.id}
                         className={`sr-dot ${i === slideIdx ? 'is-active' : ''}`}
                       />
                     ))}
