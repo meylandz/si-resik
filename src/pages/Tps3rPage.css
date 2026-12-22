@@ -1,0 +1,244 @@
+.tpa-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #1e1915;
+  font-family: 'Inter', sans-serif;
+}
+
+/* === BAGIAN ATAS: BANNER COKELAT TUA === */
+.tpa-hero {
+  background: linear-gradient(135deg, #3c2312 0%, #4d2e18 100%);
+  color: #ffffff;
+  padding: clamp(92px, 10vw, 118px) clamp(20px, 4vw, 56px) clamp(44px, 6vw, 68px);
+}
+
+.tpa-hero-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+}
+
+.tpa-hero-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tpa-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tpa-hero-meta span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #e6c79c;
+}
+
+.tpa-hero-meta strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.tpa-hero-title {
+  margin: 0 0 16px;
+  font-family: 'Jawa Palsu', 'Cinzel Decorative', serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: normal;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.tpa-hero-desc {
+  margin: 0;
+  max-width: 540px;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: rgba(255, 250, 242, 0.9);
+}
+
+.tpa-hero-visual {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #2b180c;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
+}
+
+.tpa-hero-visual img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  display: block;
+}
+
+.tpa-hero-visual figcaption {
+  padding: 10px 16px;
+  font-size: 0.78rem;
+  color: rgba(255, 247, 235, 0.85);
+  background: rgba(20, 11, 5, 0.78);
+}
+
+/* === BAGIAN BAWAH: KONTEN & 3 KARTU RINGKASAN === */
+.tpa-content-section {
+  padding: clamp(52px, 6vw, 84px) clamp(20px, 4vw, 56px) clamp(64px, 7vw, 96px);
+  background: #ffffff;
+}
+
+.tpa-content-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+.tpa-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a5624;
+  margin-bottom: 10px;
+}
+
+.tpa-left-col h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #171717;
+}
+
+.tpa-lead {
+  margin: 0 0 24px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #524d47;
+}
+
+.tpa-info-panel {
+  border: 1px solid #e6e1d8;
+  border-radius: 14px;
+  padding: 22px 24px;
+  background: #fcfbf8;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tpa-info-group h3 {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6c645b;
+}
+
+.tpa-info-group p {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #1e1915;
+}
+
+.tpa-facility-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #2f2a24;
+}
+
+.tpa-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 26px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #3d352e;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.tpa-back-link:hover {
+  color: #1f472e;
+  transform: translateX(-2px);
+}
+
+/* Kolom Kanan: 3 Kartu Ringkasan */
+.tpa-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tpa-stat-card {
+  border-radius: 14px;
+  padding: 22px 24px;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(24, 24, 24, 0.08);
+}
+
+.tpa-stat-card.is-sage {
+  background: #63826d;
+}
+
+.tpa-stat-card.is-olive {
+  background: #58693b;
+}
+
+.tpa-stat-card.is-slate {
+  background: #6d7f8d;
+}
+
+.tpa-stat-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.tpa-stat-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.tpa-stat-card strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .tpa-hero-inner,
+  .tpa-content-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .tpa-hero-visual img {
+    height: 230px;
+  }
+}
