@@ -1,5 +1,12 @@
-import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+﻿import React, { useState } from 'react';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom';
 import GlobalNavbar from './components/GlobalNavbar';
 import HeroSection from './components/HeroSection';
 import ExploreSection from './components/ExploreSection';
@@ -18,7 +25,7 @@ import {
   DashboardLogPage,
 } from './pages/DashboardPages';
 import DlhkProfilePage from './pages/DlhkProfilePage';
-import TpaProfilePage from './pages/TpaProfilePage';
+import Tps3rPage from './pages/Tps3rPage';
 import './App.css';
 
 const HomePage = ({ onSelectDetail }) => (
@@ -34,10 +41,10 @@ const AppContent = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Kartu DLHK & TPA membuka halaman profil (Syahrul), sisanya tetap popup
+  // Kartu DLHK & TPS3R membuka halaman profil, sisanya tetap popup
   const handleOpenDetail = (id) => {
     if (id === 'dlhk') return navigate('/profil-dlhk#visi-misi');
-    if (id === 'tpa') return navigate('/profil-tpa');
+    if (id === 'tpa' || id === 'tps3r') return navigate('/profil-tps3r');
     setActiveDetail(id);
   };
 
@@ -52,10 +59,23 @@ const AppContent = () => {
         <div className="main-card-body">
           <Routes>
             <Route path="/" element={<HomePage onSelectDetail={handleOpenDetail} />} />
-            <Route path="/deteksi" element={<><DeteksiSection /><CameraResizeOverlay /><RingkasanDetailModal /></>} />
+            <Route
+              path="/deteksi"
+              element={
+                <>
+                  <DeteksiSection />
+                  <CameraResizeOverlay />
+                  <RingkasanDetailModal />
+                </>
+              }
+            />
             <Route path="/profil" element={<ProfilPage />} />
             <Route path="/profil-dlhk" element={<DlhkProfilePage />} />
-            <Route path="/profil-tpa" element={<TpaProfilePage />} />
+            <Route path="/profil-tps3r" element={<Tps3rPage />} />
+            <Route
+              path="/profil-tpa"
+              element={<Navigate to="/profil-tps3r" replace />}
+            />
             <Route path="/dashboard" element={<DashboardLayout />}>
               <Route index element={<DashboardRingkasanPage />} />
               <Route path="grafik" element={<DashboardGrafikPage />} />
@@ -80,5 +100,3 @@ function App() {
 }
 
 export default App;
-
-

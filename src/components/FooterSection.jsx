@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './FooterSection.css';
 
@@ -126,7 +126,7 @@ const FooterSection = ({ onOpenDetail }) => {
               </li>
               <li>
                 <Link to="/profil-tpa">
-                  TPA Griyo Mulyo
+                  TPS3R Mekarsari
                 </Link>
               </li>
             </ul>

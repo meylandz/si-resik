@@ -7,7 +7,7 @@ import ornamentGapura from '../assets/ornament-gapura.png';
 import gununganImg from '../assets/gunungan.png';
 import pejabatImg from '../assets/pejabat.png';
 import logoHamemayu from '../assets/logo-hamemayu.png';
-import kelirTpaImg from '../assets/kelir-tpa.png';
+import tps3rMekarsari from '../assets/tps3r-mekarsari.jpg';
 
 const ECOSYSTEM_CARDS = [
   {
@@ -57,11 +57,11 @@ const ECOSYSTEM_CARDS = [
   {
     id: 'tpa',
     num: '05/05',
-    title: 'TPA Griyo Mulyo',
-    subtitle: 'Pengolahan Residu Terpadu',
+    title: 'TPS3R Mekarsari',
+    subtitle: 'Pengolahan Sampah 3R Desa Kureksari',
     category: 'Lingkungan',
-    tags: ['Lokasi & Operasional', 'Jabon'],
-    ctaText: 'Lihat Profil TPA',
+    tags: ['Lokasi & Operasional', 'Waru'],
+    ctaText: 'Lihat Profil TPS3R',
     route: null,
     theme: 'exp-theme-tpa'
   }
@@ -162,14 +162,14 @@ const ExploreSection = ({ onSelectDetail }) => {
 
     const baseScale =
       offset === 0
-        ? 1
+        ? 1.04
         : Math.abs(offset) === 1
         ? 0.89
         : 0.76;
 
     const scaleBoost =
       offset === 0
-        ? Math.max(0.96, 1 - Math.abs(dragOffsetX) * 0.0004)
+        ? Math.max(0.96, 1.04 - Math.abs(dragOffsetX) * 0.0004)
         : baseScale;
 
     return {
@@ -241,26 +241,33 @@ const ExploreSection = ({ onSelectDetail }) => {
     if (card.id === 'motto') {
       return (
         <div className="exp-art exp-art-motto">
-          <img
-            src={logoHamemayu}
-            alt="Logo Filosofi Hamemayu Hayuning Bawana"
-            draggable={false}
-            onDragStart={(e) => e.preventDefault()}
-            className="exp-art-hamemayu"
-          />
+          <div className="exp-hamemayu-frame">
+            <img
+              src={logoHamemayu}
+              alt="Logo Filosofi Hamemayu Hayuning Bawana"
+              draggable={false}
+              onDragStart={(e) => e.preventDefault()}
+              className="exp-art-hamemayu"
+            />
+          </div>
         </div>
       );
     }
     return (
       <div className="exp-art exp-art-tpa">
         <img
-          src={kelirTpaImg}
-          alt="Kelir TPA Griyo Mulyo"
+          src={tps3rMekarsari}
+          alt="TPS3R Mekarsari Desa Kureksari"
           draggable={false}
           onDragStart={(e) => e.preventDefault()}
-          className="exp-art-tpa-icon"
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
-        <div className="exp-tpa-badge-visual">TPS3R &rarr; TPA Griyo Mulyo</div>
+        <div
+          className="exp-tpa-badge-visual"
+          style={{ position: 'absolute', bottom: '12px' }}
+        >
+          TPS3R Mekarsari &bull; Waru
+        </div>
       </div>
     );
   };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HeroSection.css';
 import bgSplash from '../assets/bg-splash-siresik.jpeg';
@@ -18,7 +18,7 @@ const FEATURED_SLIDES = [
   },
   {
     num: '03/03',
-    title: 'TPA Griyo Mulyo',
+    title: 'TPS3R Mekarsari',
     desc: 'Pemantauan aliran residu kemasan terpadu',
     badge: 'TPS3R'
   }
@@ -150,7 +150,8 @@ const HeroSection = () => {
             </div>
           </div>
 
-          <div className="sr-glass-card sr-card-metrics">
+          <div className="sr-glass-card sr-card-metrics" aria-label="Metrik Sistem">
+            <p className="sr-metrics-title">Metrik Sistem</p>
             <div className="sr-metric-item">
               <span className="sr-metric-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -168,7 +169,7 @@ const HeroSection = () => {
                   <circle cx="12" cy="10" r="3" />
                 </svg>
               </span>
-              <strong>TPS3R</strong>
+              <strong>TPS3R Mekarsari</strong>
               <span>Sidoarjo</span>
             </div>
             <div className="sr-metric-item">
