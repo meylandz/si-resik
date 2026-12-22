@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import {
   BrowserRouter,
   Routes,
@@ -27,6 +27,26 @@ import {
 import DlhkProfilePage from './pages/DlhkProfilePage';
 import Tps3rPage from './pages/Tps3rPage';
 import './App.css';
+
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto' });
+        return;
+      }
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [pathname, hash]);
+
+  return null;
+};
 
 const HomePage = ({ onSelectDetail }) => (
   <>
@@ -94,6 +114,7 @@ const AppContent = () => {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <AppContent />
     </BrowserRouter>
   );
