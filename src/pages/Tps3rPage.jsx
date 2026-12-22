@@ -109,7 +109,10 @@ const Tps3rPage = () => {
             </div>
 
             <Link to="/" className="tpa-back-link">
-              &larr; Kembali ke Beranda
+              <span className="tpa-back-link-arrow" aria-hidden="true">
+                &larr;
+              </span>
+              <span>Kembali ke Beranda</span>
             </Link>
           </div>
 

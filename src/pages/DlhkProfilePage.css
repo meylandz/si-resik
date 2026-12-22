@@ -3,6 +3,7 @@
   background-color: #ffffff;
   color: #1e1915;
   font-family: 'Inter', sans-serif;
+  overflow-x: clip;
 }
 
 /* Header/Hero nuansa cokelat hangat */
@@ -215,14 +216,43 @@
 }
 
 .dlhk-back-link {
-  color: #4f4337;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background-color: #1f472e;
+  color: #faf7f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   text-decoration: none;
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-weight: 600;
+  box-shadow: 0 10px 22px rgba(31, 71, 46, 0.22);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dlhk-back-link-arrow {
+  display: inline-flex;
+  transition: transform 0.2s ease;
 }
 
 .dlhk-back-link:hover {
-  color: #1e1915;
+  background-color: #6baf5d;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(107, 175, 93, 0.32);
+}
+
+.dlhk-back-link:hover .dlhk-back-link-arrow {
+  transform: translateX(-3px);
+}
+
+.dlhk-back-link:focus-visible {
+  outline: 3px solid rgba(107, 175, 93, 0.55);
+  outline-offset: 3px;
 }
 
 .dlhk-right-col {
@@ -281,5 +311,12 @@
   .dlhk-hero-grid,
   .dlhk-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .dlhk-back-link {
+    width: 100%;
+    justify-content: center;
   }
 }

@@ -4,6 +4,7 @@
   background-color: #ffffff;
   color: #1e1915;
   font-family: 'Inter', sans-serif;
+  overflow-x: clip;
 }
 
 /* === BAGIAN ATAS: BANNER COKELAT TUA === */
@@ -171,18 +172,42 @@
 .tpa-back-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-top: 26px;
-  font-size: 0.88rem;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background-color: #1f472e;
+  color: #faf7f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #3d352e;
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 10px 22px rgba(31, 71, 46, 0.22);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tpa-back-link-arrow {
+  display: inline-flex;
+  transition: transform 0.2s ease;
 }
 
 .tpa-back-link:hover {
-  color: #1f472e;
-  transform: translateX(-2px);
+  background-color: #6baf5d;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(107, 175, 93, 0.32);
+}
+
+.tpa-back-link:hover .tpa-back-link-arrow {
+  transform: translateX(-3px);
+}
+
+.tpa-back-link:focus-visible {
+  outline: 3px solid rgba(107, 175, 93, 0.55);
+  outline-offset: 3px;
 }
 
 /* Kolom Kanan: 3 Kartu Ringkasan */
@@ -240,5 +265,12 @@
 
   .tpa-hero-visual img {
     height: 230px;
+  }
+}
+
+@media (max-width: 560px) {
+  .tpa-back-link {
+    width: 100%;
+    justify-content: center;
   }
 }

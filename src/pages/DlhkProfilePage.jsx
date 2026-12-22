@@ -94,7 +94,10 @@ const DlhkProfilePage = () => {
 
               <div className="dlhk-left-footer">
                 <Link to="/" className="dlhk-back-link">
-                  &larr; Kembali ke Beranda
+                  <span className="dlhk-back-link-arrow" aria-hidden="true">
+                    &larr;
+                  </span>
+                  <span>Kembali ke Beranda</span>
                 </Link>
               </div>
             </div>
