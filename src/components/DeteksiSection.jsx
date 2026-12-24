@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+﻿import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../pages/DashboardPage.css";
 import "./DeteksiSection.css";
@@ -18,8 +18,8 @@ const DEFAULT_KELAS = [
 const DEFAULT_MODELS = ["best.onnx", "best.pt"];
 
 const MODE_PRESETS = {
-  upload: { confidence: 0.45, oodThreshold: 0.5 },
-  browser: { confidence: 0.72, oodThreshold: 0.75 },
+  upload: { confidence: 0.68, oodThreshold: 0.5 },
+  browser: { confidence: 0.68, oodThreshold: 0.68 },
   opencv: { confidence: 0.7, oodThreshold: 0.55 },
 };
 
@@ -306,8 +306,8 @@ export default function DeteksiSection() {
     const targetId = typeof deviceIdOverride === "string" ? deviceIdOverride : selectedDeviceId;
     const constraints = {
       video: targetId
-        ? { deviceId: { exact: targetId }, width: { ideal: 640 }, height: { ideal: 480 } }
-        : { facingMode: "environment", width: { ideal: 640 }, height: { ideal: 480 } },
+        ? { deviceId: { exact: targetId }, width: { ideal: 480 }, height: { ideal: 360 } }
+        : { facingMode: "environment", width: { ideal: 480 }, height: { ideal: 360 } },
       audio: false,
     };
 
@@ -348,11 +348,11 @@ export default function DeteksiSection() {
     setCamError("");
     try {
       const video = videoRef.current;
-      const canvas = document.createElement("canvas");
+      const canvas = window.__srLiveCanvas || (window.__srLiveCanvas = document.createElement("canvas"));
       canvas.width = video.videoWidth || 640;
       canvas.height = video.videoHeight || 480;
       canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.9));
+      const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.68));
       if (!blob) throw new Error("Gagal menangkap frame kamera.");
       const data = await requestDetect(blob, `capture_${Date.now()}.jpg`, false);
       if (data.image_annotated) setCapturedUrl(data.image_annotated);
@@ -616,15 +616,15 @@ export default function DeteksiSection() {
         const video = videoRef.current;
         const srcW = video.videoWidth || 640;
         const srcH = video.videoHeight || 480;
-        const targetW = Math.min(480, srcW);
+        const targetW = Math.min(416, srcW);
         const targetH = Math.max(1, Math.round((srcH * targetW) / srcW));
 
-        const canvas = document.createElement("canvas");
+        const canvas = window.__srLiveCanvas || (window.__srLiveCanvas = document.createElement("canvas"));
         canvas.width = targetW;
         canvas.height = targetH;
         canvas.getContext("2d").drawImage(video, 0, 0, targetW, targetH);
 
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.72));
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.55));
 
         if (blob && !cancelled) {
           inFlightRef.current = true;
@@ -1219,7 +1219,7 @@ export default function DeteksiSection() {
                     </div>
                   )}
                   {camActive && (
-                    <div className="dt-live-badge">
+                    <div className="dt-live-badge" style={{ top: "auto", bottom: "12px", left: "12px" }}>
                       <i /> LIVE • Auto Detect{liveFps > 0 ? ` (${liveFps} FPS)` : ""}
                     </div>
                   )}

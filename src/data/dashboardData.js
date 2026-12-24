@@ -1,23 +1,21 @@
-export const PT_MAP = {
-  'Kapal Api Special Mix': 'PT Kapal Api Global',
+﻿export const PT_MAP = {
+  'Kapal Api (Special Mix & Mantap)': 'PT Kapal Api Global',
   'Good Day Cappuccino': 'PT Santos Jaya Abadi',
   'Luwak White Koffie': 'PT Javabica / Luwak',
-  'Indocafe Coffeemix': 'PT Sari Incofood',
-  'ABC Susu': 'PT Heinz ABC Indonesia',
+  'Energen': 'PT Mayora Indah Tbk',
+  'Maxtea': 'PT Sari Incofood',
   'Torabika Creamy Latte': 'PT Torabika Eka Semesta',
   'Luwak Kopi + Gula': 'PT Javabica / Luwak',
-  'Lainnya': 'Produsen Lainnya / OOD',
 };
 
 export const PT_DONUT_FALLBACK = {
-  'Kapal Api Special Mix': { pt: 'PT Kapal Api Global', pcs: 1460 },
-  'Good Day Cappuccino': { pt: 'PT Santos Jaya Abadi', pcs: 922 },
-  'Luwak White Koffie': { pt: 'PT Javabica / Luwak', pcs: 691 },
-  'Indocafe Coffeemix': { pt: 'PT Sari Incofood', pcs: 312 },
-  'ABC Susu': { pt: 'PT Heinz ABC Indonesia', pcs: 240 },
-  'Torabika Creamy Latte': { pt: 'PT Torabika Eka Semesta', pcs: 120 },
-  'Luwak Kopi + Gula': { pt: 'PT Javabica / Luwak', pcs: 57 },
-  'Lainnya': { pt: 'Produsen Lainnya / OOD', pcs: 40 },
+  'Kapal Api (Special Mix & Mantap)': { pt: 'PT Kapal Api Global', pcs: 0 },
+  'Good Day Cappuccino': { pt: 'PT Santos Jaya Abadi', pcs: 0 },
+  'Luwak White Koffie': { pt: 'PT Javabica / Luwak', pcs: 0 },
+  'Energen': { pt: 'PT Sari Incofood', pcs: 0 },
+  'Maxtea': { pt: 'PT Sari Incofood', pcs: 0 },
+  'Torabika Creamy Latte': { pt: 'PT Torabika Eka Semesta', pcs: 0 },
+  'Luwak Kopi + Gula': { pt: 'PT Javabica / Luwak', pcs: 0 },
 };
 
 export const DONUT_COLORS = [
@@ -31,14 +29,13 @@ export const DONUT_COLORS = [
 ];
 
 export const PRODUK_LIST = [
-  { name: 'Kapal Api Special Mix', pcs: '1.460 pcs', pct: 38 },
-  { name: 'Good Day Cappuccino', pcs: '922 pcs', pct: 24 },
-  { name: 'Luwak White Koffie', pcs: '691 pcs', pct: 18 },
-  { name: 'Indocafe Coffeemix', pcs: '312 pcs', pct: 8 },
-  { name: 'ABC Susu', pcs: '240 pcs', pct: 6 },
-  { name: 'Torabika Creamy Latte', pcs: '120 pcs', pct: 3 },
-  { name: 'Luwak Kopi + Gula', pcs: '57 pcs', pct: 2 },
-  { name: 'Lainnya', pcs: '40 pcs', pct: 1 },
+  { name: 'Kapal Api (Special Mix & Mantap)', pcs: '1.460 pcs', pct: 0 },
+  { name: 'Good Day Cappuccino', pcs: '922 pcs', pct: 0 },
+  { name: 'Luwak White Koffie', pcs: '691 pcs', pct: 0 },
+  { name: 'Energen', pcs: '312 pcs', pct: 0 },
+  { name: 'Maxtea', pcs: '240 pcs', pct: 0 },
+  { name: 'Torabika Creamy Latte', pcs: '120 pcs', pct: 0 },
+  { name: 'Luwak Kopi + Gula', pcs: '57 pcs', pct: 0 },
 ];
 
 export const BAR_DATA_HARIAN = [
@@ -47,11 +44,11 @@ export const BAR_DATA_HARIAN = [
     short: 'Sen',
     pagi: 38,
     sore: 25,
-    dominan: 'Kapal Api Special Mix',
+    dominan: 'Kapal Api (Special Mix & Mantap)',
     akurasi: '95.1%',
     status: 'Selesai',
     details: [
-      { merek: 'Kapal Api Special Mix', jumlah: 26, conf: '95.6%', ood: 'Lolos OOD' },
+      { merek: 'Kapal Api (Special Mix & Mantap)', jumlah: 26, conf: '95.6%', ood: 'Lolos OOD' },
       { merek: 'Good Day Cappuccino', jumlah: 21, conf: '94.8%', ood: 'Lolos OOD' },
       { merek: 'Luwak White Koffie', jumlah: 16, conf: '94.9%', ood: 'Lolos OOD' },
     ],
@@ -66,8 +63,8 @@ export const BAR_DATA_HARIAN = [
     status: 'Selesai',
     details: [
       { merek: 'Good Day Cappuccino', jumlah: 38, conf: '95.0%', ood: 'Lolos OOD' },
-      { merek: 'Kapal Api Special Mix', jumlah: 32, conf: '94.5%', ood: 'Lolos OOD' },
-      { merek: 'Indocafe Coffeemix', jumlah: 22, conf: '94.3%', ood: 'Lolos OOD' },
+      { merek: 'Kapal Api (Special Mix & Mantap)', jumlah: 32, conf: '94.5%', ood: 'Lolos OOD' },
+      { merek: 'Energen', jumlah: 22, conf: '94.3%', ood: 'Lolos OOD' },
     ],
   },
   {
@@ -75,13 +72,13 @@ export const BAR_DATA_HARIAN = [
     short: 'Rab',
     pagi: 65,
     sore: 34,
-    dominan: 'Kapal Api Special Mix',
+    dominan: 'Kapal Api (Special Mix & Mantap)',
     akurasi: '95.3%',
     status: 'Selesai',
     details: [
-      { merek: 'Kapal Api Special Mix', jumlah: 44, conf: '95.8%', ood: 'Lolos OOD' },
+      { merek: 'Kapal Api (Special Mix & Mantap)', jumlah: 44, conf: '95.8%', ood: 'Lolos OOD' },
       { merek: 'Luwak White Koffie', jumlah: 30, conf: '95.1%', ood: 'Lolos OOD' },
-      { merek: 'ABC Susu', jumlah: 25, conf: '95.0%', ood: 'Lolos OOD' },
+      { merek: 'Maxtea', jumlah: 25, conf: '95.0%', ood: 'Lolos OOD' },
     ],
   },
   {
@@ -89,11 +86,11 @@ export const BAR_DATA_HARIAN = [
     short: 'Kam',
     pagi: 54,
     sore: 42,
-    dominan: 'Kapal Api Special Mix',
+    dominan: 'Kapal Api (Special Mix & Mantap)',
     akurasi: '94.9%',
     status: 'Berjalan',
     details: [
-      { merek: 'Kapal Api Special Mix', jumlah: 40, conf: '95.4%', ood: 'Lolos OOD' },
+      { merek: 'Kapal Api (Special Mix & Mantap)', jumlah: 40, conf: '95.4%', ood: 'Lolos OOD' },
       { merek: 'Good Day Cappuccino', jumlah: 31, conf: '94.7%', ood: 'Lolos OOD' },
       { merek: 'Luwak White Koffie', jumlah: 25, conf: '94.6%', ood: 'Lolos OOD' },
     ],
@@ -108,7 +105,7 @@ export const BAR_DATA_HARIAN = [
     status: 'Terjadwal',
     details: [
       { merek: 'Luwak White Koffie', jumlah: 36, conf: '94.6%', ood: 'Lolos OOD' },
-      { merek: 'Kapal Api Special Mix', jumlah: 31, conf: '94.2%', ood: 'Lolos OOD' },
+      { merek: 'Kapal Api (Special Mix & Mantap)', jumlah: 31, conf: '94.2%', ood: 'Lolos OOD' },
       { merek: 'Torabika Creamy Latte', jumlah: 21, conf: '94.4%', ood: 'Lolos OOD' },
     ],
   },
@@ -120,11 +117,11 @@ export const BAR_DATA_BULANAN = [
     short: 'Okt',
     pagi: 920,
     sore: 780,
-    dominan: 'Kapal Api Special Mix',
+    dominan: 'Kapal Api (Special Mix & Mantap)',
     akurasi: '94.5%',
     status: 'Selesai',
     details: [
-      { merek: 'Kapal Api Special Mix', jumlah: 680, conf: '95.1%', ood: 'Lolos OOD' },
+      { merek: 'Kapal Api (Special Mix & Mantap)', jumlah: 680, conf: '95.1%', ood: 'Lolos OOD' },
       { merek: 'Good Day Cappuccino', jumlah: 560, conf: '94.2%', ood: 'Lolos OOD' },
       { merek: 'Luwak White Koffie', jumlah: 460, conf: '94.2%', ood: 'Lolos OOD' },
     ],
@@ -134,13 +131,13 @@ export const BAR_DATA_BULANAN = [
     short: 'Nov',
     pagi: 1140,
     sore: 960,
-    dominan: 'Kapal Api Special Mix',
+    dominan: 'Kapal Api (Special Mix & Mantap)',
     akurasi: '94.9%',
     status: 'Selesai',
     details: [
-      { merek: 'Kapal Api Special Mix', jumlah: 840, conf: '95.4%', ood: 'Lolos OOD' },
+      { merek: 'Kapal Api (Special Mix & Mantap)', jumlah: 840, conf: '95.4%', ood: 'Lolos OOD' },
       { merek: 'Good Day Cappuccino', jumlah: 710, conf: '94.7%', ood: 'Lolos OOD' },
-      { merek: 'Indocafe Coffeemix', jumlah: 550, conf: '94.6%', ood: 'Lolos OOD' },
+      { merek: 'Energen', jumlah: 550, conf: '94.6%', ood: 'Lolos OOD' },
     ],
   },
   {
@@ -148,13 +145,13 @@ export const BAR_DATA_BULANAN = [
     short: 'Des',
     pagi: 890,
     sore: 745,
-    dominan: 'Kapal Api Special Mix',
+    dominan: 'Kapal Api (Special Mix & Mantap)',
     akurasi: '95.1%',
     status: 'Berjalan',
     details: [
-      { merek: 'Kapal Api Special Mix', jumlah: 650, conf: '95.6%', ood: 'Lolos OOD' },
+      { merek: 'Kapal Api (Special Mix & Mantap)', jumlah: 650, conf: '95.6%', ood: 'Lolos OOD' },
       { merek: 'Luwak White Koffie', jumlah: 520, conf: '95.0%', ood: 'Lolos OOD' },
-      { merek: 'ABC Susu', jumlah: 465, conf: '94.7%', ood: 'Lolos OOD' },
+      { merek: 'Maxtea', jumlah: 465, conf: '94.7%', ood: 'Lolos OOD' },
     ],
   },
 ];

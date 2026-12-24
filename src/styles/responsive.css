@@ -1,0 +1,157 @@
+﻿/* ==========================================================================
+   SI-RESIK Global Mobile Responsive Styles
+   Berlaku otomatis untuk layar tablet kecil & HP (<= 768px)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Mencegah tabel & elemen lebar merusak layout HP */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+@media (max-width: 768px) {
+  /* Kontainer halaman lebih lega tapi tidak menempel tepi */
+  main,
+  .sr-dashboard-main,
+  .sr-page-container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  /* Semua grid kartu (KPI, Per PT, ringkasan) turun jadi 1 kolom rapi */
+  .sr-kpi-grid,
+  .sr-pt-grid,
+  .sr-cards-grid,
+  .sr-grid-2,
+  .sr-grid-3,
+  .sr-grid-4 {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Toolbar / tab / baris path dataset jadi bisa wrap & nyaman di-tap */
+  .sr-tabs,
+  .sr-tab-list,
+  .sr-toolbar,
+  .sr-path-bar,
+  .sr-filter-bar {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .sr-tabs > button,
+  .sr-tab-list > button {
+    flex: 1 1 auto;
+    min-height: 40px;
+    font-size: 0.85rem !important;
+    white-space: nowrap;
+  }
+
+  /* Input, select, dan button nyaman disentuh jari (min 42px) */
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  select,
+  textarea {
+    width: 100% !important;
+    font-size: 16px !important; /* Mencegah auto-zoom di iOS Safari */
+    min-height: 42px;
+  }
+
+  /* Baris daftar produk (nama + tombol Lihat Detail) ditumpuk rapi */
+  .sr-dist-row-head,
+  .sr-product-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .sr-dist-row-head button,
+  .sr-product-row button {
+    width: 100%;
+    min-height: 38px;
+  }
+
+  /* Area chart (Donat & Bar) berada di tengah dan tidak terpotong */
+  .recharts-responsive-container,
+  .sr-donut-wrap,
+  .sr-chart-card {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Modal (Detail Produk & Dataset) pas di layar HP & bisa di-scroll */
+  .sr-modal,
+  [role="dialog"] {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    margin: 12px auto !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  /* Footer tombol di dalam modal (Hapus / Tutup / Simpan) rapi & mudah di-tap */
+  .sr-modal-actions,
+  .sr-modal-footer {
+    flex-direction: column-reverse !important;
+    gap: 8px !important;
+  }
+
+  .sr-modal-actions button,
+  .sr-modal-footer button {
+    width: 100% !important;
+    min-height: 42px;
+  }
+
+  /* Badge status backend live agar tidak melebar keluar layar */
+  .sr-live-badge {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    gap: 6px 10px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Pembungkus tabel agar bisa digeser ke samping di HP */
+  .sr-table-wrap,
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.35rem !important;
+    line-height: 1.25 !important;
+  }
+
+  h2 {
+    font-size: 1.15rem !important;
+  }
+}

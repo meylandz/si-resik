@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import './DashboardPage.css';
 import './DashboardPages.css';
@@ -86,11 +86,22 @@ const IconArrowUpRight = () => (
   </svg>
 );
 
+const DASHBOARD_API_BASE = (import.meta?.env?.VITE_API_BASE || '').replace(/\/+$/, '');
+
+const fetchDashboardSummary = async () => {
+  try {
+    const res = await fetch(`${DASHBOARD_API_BASE}/api/dashboard/summary`);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
 /* 0. LAYOUT UTAMA DASHBOARD (/dashboard/*) */
 export const DashboardLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [lokasi, setLokasi] = useState('Semua TPS3R Sidoarjo');
+  const [lokasi, setLokasi] = useState('TPS3R Kureksari Mekarsari');
   const [exportOpen, setExportOpen] = useState(false);
 
   const handleExportRekap = (tipe) => {
@@ -139,7 +150,7 @@ export const DashboardLayout = () => {
           <div className="sr-dash-topbar-left">
             <span className="sr-dash-date-pill">
               <IconCalendar />
-              <span>Kam, 17 Des 2026</span>
+              <span>{new Date().toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
             </span>
             <label className="sr-location-pill">
               <span className="sr-location-icon">
@@ -642,6 +653,21 @@ export const DashboardDistribusiPage = () => {
   const [isTraining, setIsTraining] = useState(false);
   const [trainProgress, setTrainProgress] = useState(0);
 
+    const [liveSummary, setLiveSummary] = useState(null);
+  useEffect(() => {
+    let active = true;
+    const load = () => {
+      fetchDashboardSummary().then((data) => {
+        if (active && data) setLiveSummary(data);
+      });
+    };
+    load();
+    const timer = setInterval(load, 5000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, []);
   const pendingCount = produkList.filter((p) => p.status === 'Menunggu Training').length;
 
   const groupedByPt = produkList.reduce((acc, item) => {
@@ -652,7 +678,49 @@ export const DashboardDistribusiPage = () => {
   }, {});
 
   const ptEntries = Object.entries(groupedByPt);
-  const liveDonutData = buildPtDonutStats(produkList);
+  const CLASS_TO_PT = {
+  Kapal_Api: 'PT Kapal Api Global',
+  Good_Day: 'PT Santos Jaya Abadi',
+  Luwak_White_Coffe: 'PT Javabica / Luwak',
+  Kopi_Luwak: 'PT Javabica / Luwak',
+  Indocafe: 'PT Sari Incofood',
+  Torabika: 'PT Torabika Eka Semesta',
+  Energen: 'PT Mayora Indah Tbk',
+  Maxtea: 'PT Sari Incofood',
+};
+
+const baseDonutData = buildPtDonutStats(produkList);
+const liveDonutData = (() => {
+  if (!liveSummary) {
+    return { total: 0, items: [] };
+  }
+  if (!liveSummary.total_detected || liveSummary.total_detected <= 0) {
+    return { total: 0, items: [] };
+  }
+  const counts = liveSummary.counts_by_class || {};
+  const ptTotals = {};
+  Object.entries(counts).forEach(([cls, rawVal]) => {
+    const val = Number(rawVal) || 0;
+    if (val <= 0) return;
+    const pt = CLASS_TO_PT[cls] || 'Produsen Lainnya / OOD';
+    ptTotals[pt] = (ptTotals[pt] || 0) + val;
+  });
+  const total = Object.values(ptTotals).reduce((a, b) => a + b, 0);
+  if (total <= 0) return baseDonutData;
+
+  const palette = ['#1b4332', '#2d6a4f', '#40916c', '#52b788', '#74c69d', '#95d5b2', '#b7e4c7'];
+  let deg = 0;
+  const items = Object.entries(ptTotals)
+    .sort((a, b) => b[1] - a[1])
+    .map(([pt, pcs], idx) => {
+      const pct = Number(((pcs / total) * 100).toFixed(1));
+      const sliceDeg = (pcs / total) * 360;
+      const startDeg = deg;
+      deg += sliceDeg;
+      return { pt, pcs, pct, color: palette[idx % palette.length], startDeg, endDeg: deg };
+    });
+  return { total, items };
+})();
 
   const updateDatasetRoot = (newPath) => {
     const clean = newPath.trim().replace(/[\\/]+$/, '');
@@ -749,6 +817,22 @@ export const DashboardDistribusiPage = () => {
     });
   };
 
+    const getLiveCountForProduct = (productName) => {
+    const counts = liveSummary?.counts_by_class || {};
+    const lower = String(productName || '').toLowerCase();
+    let matched = 0;
+    if (lower.includes('kapal api')) matched = Number(counts.Kapal_Api || 0);
+    else if (lower.includes('good day')) matched = Number(counts.Good_Day || 0);
+    else if (lower.includes('white koff') || lower.includes('white coff')) matched = Number(counts.Luwak_White_Coffe || 0);
+    else if (lower.includes('kopi luwak') || lower.includes('luwak kopi')) matched = Number(counts.Kopi_Luwak || 0);
+    else if (lower.includes('indocafe')) matched = Number(counts.Indocafe || 0);
+    else if (lower.includes('torabika')) matched = Number(counts.Torabika || 0);
+    else if (lower.includes('energen')) matched = Number(counts.Energen || 0);
+    else if (lower.includes('maxtea')) matched = Number(counts.Maxtea || 0);
+    const total = Number(liveSummary?.total_detected || 0);
+    const pct = total > 0 ? Number(((matched / total) * 100).toFixed(1)) : 0;
+    return { pcs: matched, pct };
+  };
   const openProductDetail = (item) => {
     setDetailCollection(null);
     setDetailTarget(item);
@@ -895,6 +979,33 @@ export const DashboardDistribusiPage = () => {
           + Tambah Produk &amp; Dataset
         </button>
       </header>
+
+      <div
+        style={{
+          marginBottom: 12,
+          padding: '8px 14px',
+          borderRadius: 10,
+          fontSize: '0.84rem',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 10,
+          background: liveSummary ? '#dcfce7' : '#fef3c7',
+          color: liveSummary ? '#166534' : '#92400e',
+          border: `1px solid ${liveSummary ? '#86efac' : '#fcd34d'}`,
+        }}
+      >
+        <strong>{liveSummary ? '● Backend Terhubung' : '○ Backend Offline (Data Lokal)'}</strong>
+        {liveSummary && (
+          <>
+            <span>|</span>
+            <span>OOD Threshold: <strong>{liveSummary.ood_threshold}</strong></span>
+            <span>|</span>
+            <span>Deteksi Sesi: <strong>{liveSummary.total_detected} pcs</strong></span>
+            <span>|</span>
+            <span>{liveSummary.total_detected > 0 ? 'Grafik: Real-Time' : 'Grafik: Baseline Lokal'}</span>
+          </>
+        )}
+      </div>
 
       <div style={{ marginBottom: 18 }}>
         <PtDonutChartCard
@@ -1085,7 +1196,7 @@ export const DashboardDistribusiPage = () => {
               </div>
 
               <div className="sr-dist-track">
-                <div className="sr-dist-fill" style={{ width: `${item.pct}%` }} />
+                <div className="sr-dist-fill" style={{ width: `${getLiveCountForProduct(item.name).pct}%` }} />
               </div>
             </div>
           ))}

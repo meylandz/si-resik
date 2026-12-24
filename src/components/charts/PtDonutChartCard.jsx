@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 
 const PtDonutChartCard = ({
   donutData,
@@ -56,9 +56,9 @@ const PtDonutChartCard = ({
                 ? activeSlice.pcs.toLocaleString('id-ID')
                 : total.toLocaleString('id-ID')}
             </strong>
-            <span>
+            <span style={{ maxWidth: '88%', lineHeight: 1.15, fontSize: '0.68rem', textAlign: 'center', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }} title={activeSlice?.pt || 'Total pcs'}>
               {activeSlice
-                ? activeSlice.pt.replace(/^PT\s+/i, '').slice(0, 14)
+                ? activeSlice.pt.replace(/^PT\s+/i, '')
                 : 'Total pcs'}
             </span>
           </div>
