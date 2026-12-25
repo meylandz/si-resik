@@ -1,4 +1,4 @@
-﻿import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ExploreSection.css';
 import bgKawung from '../assets/bg-parchment-kawung.jpeg';
@@ -6,7 +6,7 @@ import wayangKiri from '../assets/wayang-kiri.png';
 import ornamentGapura from '../assets/ornament-gapura.png';
 import gununganImg from '../assets/gunungan.png';
 import pejabatImg from '../assets/pejabat.png';
-import logoHamemayu from '../assets/logo-hamemayu.png';
+import logoHamemayu from '../assets/logo-hamemayu-hayuning-bawana.webp';
 import tps3rMekarsari from '../assets/tps3r-mekarsari.jpg';
 
 const ECOSYSTEM_CARDS = [

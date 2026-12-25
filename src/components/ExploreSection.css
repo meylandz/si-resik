@@ -1,4 +1,4 @@
-﻿.sr-explore {
+.sr-explore {
   position: relative;
   width: 100%;
   min-height: 92vh;
@@ -516,4 +516,9 @@
     opacity: 0;
     pointer-events: none;
   }
+}
+/* Pastikan logo Hamemayu webp utuh dan menyatu dengan latar kartu putih */
+.exp-art-hamemayu {
+  object-fit: contain !important;
+  mix-blend-mode: multiply;
 }

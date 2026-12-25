@@ -4,7 +4,6 @@
   'Luwak White Koffie': 'PT Javabica / Luwak',
   'Energen': 'PT Mayora Indah Tbk',
   'Maxtea': 'PT Sari Incofood',
-  'Torabika Creamy Latte': 'PT Torabika Eka Semesta',
   'Luwak Kopi + Gula': 'PT Javabica / Luwak',
 };
 
@@ -14,7 +13,6 @@ export const PT_DONUT_FALLBACK = {
   'Luwak White Koffie': { pt: 'PT Javabica / Luwak', pcs: 0 },
   'Energen': { pt: 'PT Sari Incofood', pcs: 0 },
   'Maxtea': { pt: 'PT Sari Incofood', pcs: 0 },
-  'Torabika Creamy Latte': { pt: 'PT Torabika Eka Semesta', pcs: 0 },
   'Luwak Kopi + Gula': { pt: 'PT Javabica / Luwak', pcs: 0 },
 };
 
@@ -34,7 +32,6 @@ export const PRODUK_LIST = [
   { name: 'Luwak White Koffie', pcs: '691 pcs', pct: 0 },
   { name: 'Energen', pcs: '312 pcs', pct: 0 },
   { name: 'Maxtea', pcs: '240 pcs', pct: 0 },
-  { name: 'Torabika Creamy Latte', pcs: '120 pcs', pct: 0 },
   { name: 'Luwak Kopi + Gula', pcs: '57 pcs', pct: 0 },
 ];
 
@@ -106,7 +103,6 @@ export const BAR_DATA_HARIAN = [
     details: [
       { merek: 'Luwak White Koffie', jumlah: 36, conf: '94.6%', ood: 'Lolos OOD' },
       { merek: 'Kapal Api (Special Mix & Mantap)', jumlah: 31, conf: '94.2%', ood: 'Lolos OOD' },
-      { merek: 'Torabika Creamy Latte', jumlah: 21, conf: '94.4%', ood: 'Lolos OOD' },
     ],
   },
 ];

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+﻿import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import "./DashboardPage.css";
 
@@ -24,7 +24,6 @@ const CLASS_COLORS = {
   Luwak_White_Coffe: "#B58A48",
   Kopi_Luwak: "#8A5624",
   Energen: "#4F775E",
-  Torabika: "#A3B18A",
   Maxtea: "#C7B299",
 };
 
@@ -34,7 +33,6 @@ const DEFAULT_DISTRIBUSI = [
   { nama: "Luwak White Coffe", jumlah: 691, persen: 18, warna: "#B58A48" },
   { nama: "Kopi Luwak", jumlah: 312, persen: 8, warna: "#8A5624" },
   { nama: "Energen", jumlah: 240, persen: 6, warna: "#4F775E" },
-  { nama: "Torabika", jumlah: 120, persen: 3, warna: "#A3B18A" },
   { nama: "Maxtea", jumlah: 97, persen: 3, warna: "#C7B299" },
 ];
 

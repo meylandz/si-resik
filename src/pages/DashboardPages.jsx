@@ -684,7 +684,6 @@ export const DashboardDistribusiPage = () => {
   Luwak_White_Coffe: 'PT Javabica / Luwak',
   Kopi_Luwak: 'PT Javabica / Luwak',
   Indocafe: 'PT Sari Incofood',
-  Torabika: 'PT Torabika Eka Semesta',
   Energen: 'PT Mayora Indah Tbk',
   Maxtea: 'PT Sari Incofood',
 };
@@ -826,7 +825,6 @@ const liveDonutData = (() => {
     else if (lower.includes('white koff') || lower.includes('white coff')) matched = Number(counts.Luwak_White_Coffe || 0);
     else if (lower.includes('kopi luwak') || lower.includes('luwak kopi')) matched = Number(counts.Kopi_Luwak || 0);
     else if (lower.includes('indocafe')) matched = Number(counts.Indocafe || 0);
-    else if (lower.includes('torabika')) matched = Number(counts.Torabika || 0);
     else if (lower.includes('energen')) matched = Number(counts.Energen || 0);
     else if (lower.includes('maxtea')) matched = Number(counts.Maxtea || 0);
     const total = Number(liveSummary?.total_detected || 0);

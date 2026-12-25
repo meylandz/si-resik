@@ -1,8 +1,8 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './DetailModal.css';
 import wayangKiri from '../assets/wayang-kiri.png';
-import logoHamemayu from '../assets/logo-hamemayu.png';
+import logoHamemayu from '../assets/logo-hamemayu-hayuning-bawana.webp';
 
 const DetailModal = ({ detailId, onClose }) => {
   const [dlhkTab, setDlhkTab] = useState('visi');

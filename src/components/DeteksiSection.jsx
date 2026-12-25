@@ -12,7 +12,6 @@ const DEFAULT_KELAS = [
   "Kopi_Luwak",
   "Luwak_White_Coffe",
   "Maxtea",
-  "Torabika",
 ];
 
 const DEFAULT_MODELS = ["best.onnx", "best.pt"];
@@ -27,7 +26,6 @@ const PRODUCER_FALLBACK = {
   Kapal_Api: "PT Santos Jaya Abadi",
   Good_Day: "PT Santos Jaya Abadi",
   Energen: "PT Mayora Indah Tbk",
-  Torabika: "PT Mayora Indah Tbk",
   Kopi_Luwak: "PT Java Prima Abadi",
   Luwak_White_Coffe: "PT Java Prima Abadi",
   Maxtea: "PT Sari Incofood Corporation",
